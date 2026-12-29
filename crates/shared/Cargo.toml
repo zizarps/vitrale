@@ -1,0 +1,20 @@
+[package]
+name = "optimizer-shared"
+description = "Typed contract shared by the core, the CLI and any frontend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+ts-rs = { version = "12.0.1", optional = true }
+
+
+[features]
+# Generates the TypeScript declarations in contracts/typescript.
+ts = ["dep:ts-rs"]

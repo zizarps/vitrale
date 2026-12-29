@@ -1,0 +1,32 @@
+name: Bug report
+description: Something fails or shows a wrong value
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+      description: For a wrong value, say what the system tool shows.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `optimizer --version`
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: System
+      description: Output of `optimizer info`. Remove anything you do not want to publish.
+      render: text
+    validations:
+      required: true

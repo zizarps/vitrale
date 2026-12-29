@@ -1,0 +1,59 @@
+# Optimizer
+
+Optimizador de sistemas open source para Windows y Linux, escrito en Rust. Muestra lo que mide, explica lo que cambia y puede deshacerlo.
+
+[English version](README.md)
+
+> **Desarrollo inicial.** Hoy lee y monitoriza el sistema. Todavía no limpia ni optimiza nada. Consulta la [hoja de ruta](ROADMAP.md).
+
+"Optimizer" es un nombre provisional.
+
+## Qué funciona hoy
+
+- **Información del sistema**: sistema operativo, procesador, memoria, gráficas, volúmenes y alimentación.
+- **Monitorización en vivo**: procesador por núcleo, memoria, paginación, uso de GPU y memoria de vídeo, discos, red, batería y procesos más activos. La temperatura y el consumo de NVIDIA son opcionales.
+- **Procesos**: lista, búsqueda, orden y árbol.
+- **Capacidades**: qué lecturas admite este equipo, comprobadas al hacerlas.
+- **Línea de comandos** en inglés, español y portugués de Brasil, con `--json` para scripts.
+- **Modo portable**: todos los datos quedan junto al programa.
+
+Una lectura no disponible se muestra con su motivo, nunca como un cero.
+
+## Uso
+
+```sh
+optimizer info
+optimizer status
+optimizer monitor --interval 2000
+optimizer processes --sort memory --limit 10
+optimizer processes --tree
+optimizer capabilities
+optimizer config show
+optimizer config set language es
+```
+
+Añade `--json` a cualquier comando. `optimizer help` muestra todas las opciones.
+
+Para el **modo portable**, crea un archivo vacío llamado `portable.marker` junto al programa. Los datos se guardarán en una carpeta `data` a su lado.
+
+## Compilar
+
+Necesitas [Rust](https://rustup.rs) 1.95 o posterior.
+
+```sh
+cargo build --release
+```
+
+El programa queda en `target/release/optimizer`. La [guía de desarrollo](docs/DEVELOPMENT.md) explica cómo compilar en Windows sin Visual Studio.
+
+## Lo que nunca hará
+
+Desactivar el antivirus, el firewall o las actualizaciones de seguridad. "Liberar" RAM. Limpiar el registro. Eliminar servicios en bloque. Aplicar ajustes sin fundamento técnico. Recopilar telemetría.
+
+## Documentación
+
+La documentación técnica está en inglés, en [docs](docs/ARCHITECTURE.md). Para colaborar, consulta [CONTRIBUTING](CONTRIBUTING.md).
+
+## Licencia
+
+[MIT](LICENSE)

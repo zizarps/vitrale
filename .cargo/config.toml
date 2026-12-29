@@ -1,0 +1,8 @@
+[env]
+TS_RS_EXPORT_DIR = { value = "contracts/typescript", relative = true }
+# Every u64 in the contract is a byte count, a rate or a timestamp below 2^53,
+# and JSON.parse yields a number, so `bigint` would be a lie.
+TS_RS_LARGE_INT = "number"
+
+[alias]
+contracts = "test --package optimizer-shared --package optimizer-core --features optimizer-shared/ts,optimizer-core/ts export_bindings"
