@@ -38,6 +38,8 @@ cd apps/desktop
 npx @tauri-apps/cli@2.13.1 build --config tauri.package.json
 ```
 
+The program keeps the paths of its dependencies, which include your user name. Before you share a package built on your own computer, set `RUSTFLAGS` to `--remap-path-prefix=<home>/.cargo=cargo`, with the real path and the separators of your system. The packages built by GitHub do not need it.
+
 The GNU toolchain cannot build the desktop application in a path with spaces, because of `windres`. Set `CARGO_TARGET_DIR` to a path without them.
 
 Lint the Linux code from Windows, without a linker:
