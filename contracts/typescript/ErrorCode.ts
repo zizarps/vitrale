@@ -3,4 +3,4 @@
 /**
  * Stable error identifiers a frontend can match on.
  */
-export type ErrorCode = "data_directory" | "io" | "config_invalid" | "config_too_new" | "invalid_value" | "unknown_setting" | "system" | "logging";
+export type ErrorCode = "data_directory" | "io" | "config_invalid" | "config_too_new" | "invalid_value" | "unknown_setting" | "system" | "logging" | "elevated" | "unknown_item" | "not_supported" | "conflict" | "changed_externally" | "busy" | "change_failed";

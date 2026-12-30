@@ -1,27 +1,59 @@
 # Optimizations
 
-**None is implemented yet.** This page sets what each one must provide. The engine is phase 3.
+Every optimization is a preference of the current user that the system already lets the user change. None needs administrator rights, and none promises a number of frames per second: measure your own case.
 
-## Requirements
+`optimizer optimizations` shows the exact values on your machine.
 
-Every optimization declares its identifier, translated name and description, category, supported systems and versions, risk, permissions, dependencies, conflicts, need to restart, and technical references. It must be able to:
+## Windows
 
-1. **Detect** the current state.
-2. **Preview** the exact change, which is also the dry run.
-3. **Back up** the previous state to disk before touching anything.
-4. **Apply** it. Doing it twice changes nothing the second time.
-5. **Verify** it by reading the state again.
-6. **Restore** the saved state, including "the value did not exist".
+| Identifier | Change | Cost |
+| --- | --- | --- |
+| `game_mode_on` | Turns on Game Mode | The effect depends on the game |
+| `game_recording_off` | Turns off game recording | Game Bar cannot capture video |
+| `high_performance_power` | High performance power plan | Power, heat and noise |
+| `power_saver` | Power saver plan | Slower |
+| `transparency_off` | Opaque windows and taskbar | Appearance |
+| `advertising_id_off` | No advertising identifier | None known |
+| `app_launch_tracking_off` | Windows does not record opened applications | Start does not list the most used |
+| `tailored_experiences_off` | Diagnostic data is not used for suggestions | None known |
 
-If something cannot be undone, the user is told before it runs. Performance claims need a reproducible measurement.
+Many laptops hide the classic power plans. The two plans are then reported as not available, and no plan is created.
+
+## Linux
+
+| Identifier | Change | Needs |
+| --- | --- | --- |
+| `high_performance_power` | `performance` profile | power-profiles-daemon |
+| `power_saver` | `power-saver` profile | power-profiles-daemon |
+| `gnome_animations_off` | No GNOME animations | GNOME |
+| `gnome_usage_stats_off` | No usage statistics | GNOME |
+
+Restoring a GNOME setting writes its previous value explicitly, even if it was the default.
+
+## Profiles
+
+`gaming`, `performance`, `battery` and `privacy` are sets of the optimizations above. What a machine lacks is reported and skipped.
+
+## How a change works
+
+1. **Detect** the current values.
+2. **Preview** them. Without `--yes` nothing else happens.
+3. **Save** the previous values in `history`, flushed to disk.
+4. **Write** and read back each value. If one fails, the earlier ones are undone.
+5. **Restore** the exact previous value, including "it did not exist".
+
+If something else modified the value later, restoring stops and says so. `--force` overrides it. A change interrupted by a power cut stays listed as interrupted and can be restored.
+
+## Adding one
+
+It needs a page of the system vendor or project that supports the setting, a cost stated in its description, and an entry in `crates/engine/src/catalog.rs` with its texts in `locales/`. The setting must be readable and restorable.
+
+## Evidence
+
+Microsoft documents `Start_TrackProgs` for the current user. For the other Windows values, the linked pages describe the feature, and the value is the one the Settings application writes; it was observed on Windows 11 build 26300, not found in the documentation. The same applies to the `StartupApproved` key used by Task Manager.
 
 ## Never accepted
 
 Disabling antivirus, firewall or security updates; removing services in bulk; registry cleaners; memory "boosters"; deleting system files; placebo tweaks; injecting code into games or touching anticheat software.
 
-## Notes from existing tools
-
-- **WinUtil** undoes tweaks from a menu or falls back to System Restore. Here, the previous value of each setting is stored, and restore points are only an extra.
-- **GameMode** applies a default governor on exit in some versions, instead of the original one. Restoring must use the value that was found.
-- **BleachBit** had a privilege escalation through directory junctions ([CVE-2026-55567](https://osv.dev/vulnerability/CVE-2026-55567)). See the [security model](SECURITY_MODEL.md).
-- **Stacer** is widely packaged but [abandoned](https://github.com/oguzhaninan/Stacer).
+Undocumented "suggested content" values were left out for lack of a reference.

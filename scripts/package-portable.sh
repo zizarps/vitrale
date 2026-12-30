@@ -16,6 +16,7 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir "$stage/$name"
 cp "target/release/$binary" LICENSE README.md README.es.md "$stage/$name/"
+node scripts/third-party-licenses.mjs optimizer-cli "$stage/$name/THIRD-PARTY-LICENSES.txt"
 # Its presence makes the program keep its data in ./data.
 : > "$stage/$name/portable.marker"
 

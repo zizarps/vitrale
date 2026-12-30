@@ -28,6 +28,15 @@ impl Output {
         Self { json, catalog }
     }
 
+    pub(crate) const fn is_json(&self) -> bool {
+        self.json
+    }
+
+    /// Reports a failure that does not stop the command.
+    pub(crate) fn warn(&self, report: &ErrorReport) -> io::Result<()> {
+        write_error(report, Some(&self.catalog), self.json)
+    }
+
     /// Prints one JSON line or the text built by `render`.
     pub(crate) fn show<T: Serialize>(
         &mut self,
@@ -58,6 +67,10 @@ impl Output {
 
 /// Prints a failure to standard error.
 pub(crate) fn print_error(report: &ErrorReport, locale: Locale, json: bool) -> io::Result<()> {
+    write_error(report, Catalog::load(locale).ok().as_ref(), json)
+}
+
+fn write_error(report: &ErrorReport, catalog: Option<&Catalog>, json: bool) -> io::Result<()> {
     let mut stderr = io::stderr().lock();
     if json {
         serde_json::to_writer(
@@ -69,8 +82,7 @@ pub(crate) fn print_error(report: &ErrorReport, locale: Locale, json: bool) -> i
         )?;
         writeln!(stderr)
     } else {
-        let message = Catalog::load(locale)
-            .map_or_else(|_| report.detail.clone(), |c| c.format(&report.message));
+        let message = catalog.map_or_else(|| report.detail.clone(), |c| c.format(&report.message));
         writeln!(stderr, "{}\n{}", printable(&message), report.detail)
     }
 }

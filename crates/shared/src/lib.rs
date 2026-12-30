@@ -3,12 +3,18 @@
 //! These types carry data and translation keys, never user-facing sentences.
 //! TypeScript declarations are generated from them with `cargo contracts`.
 
+mod change;
 mod error;
 mod monitor;
 mod reading;
 mod system;
 mod text;
 
+pub use change::{
+    ChangeRecord, CleanupReport, Finding, GameProfile, InstalledApp, Optimization,
+    OptimizationCategory, OptimizationState, Profile, RecordStatus, Risk, Severity, StartupEntry,
+    ValueChange,
+};
 pub use error::{ErrorCode, ErrorReport};
 pub use monitor::{
     Capability, CapabilityId, CpuSample, DiskSample, GpuSample, MemorySample, NetworkSample,

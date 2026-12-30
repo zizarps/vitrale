@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
 use optimizer_shared::{ProcessInfo, ProcessNode};
+use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
 
 /// Order of a process list.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -31,6 +32,19 @@ pub fn sort_processes(processes: &mut [ProcessInfo], sort: ProcessSort) {
         }
         .then(left.pid.cmp(&right.pid))
     });
+}
+
+/// Names of the running processes, without any other data.
+///
+/// Linux limits these names to 15 characters.
+pub fn process_names() -> Result<Vec<String>, crate::MonitorError> {
+    let mut system = System::new()?;
+    system.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
+    Ok(system
+        .processes()
+        .values()
+        .map(|process| process.name().to_string_lossy().into_owned())
+        .collect())
 }
 
 /// Forgets parents that are gone or whose identifier was reused.

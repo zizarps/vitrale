@@ -4,7 +4,7 @@ Optimizador de sistemas open source para Windows y Linux, escrito en Rust. Muest
 
 [English version](README.md)
 
-> **Desarrollo inicial.** Hoy lee y monitoriza el sistema. Todavía no limpia ni optimiza nada. Consulta la [hoja de ruta](ROADMAP.md).
+> **Desarrollo inicial.** La línea de comandos funciona en Windows 11. Linux no se ha probado en equipos reales y la interfaz gráfica está pendiente. Consulta la [hoja de ruta](ROADMAP.md).
 
 "Optimizer" es un nombre provisional.
 
@@ -13,6 +13,11 @@ Optimizador de sistemas open source para Windows y Linux, escrito en Rust. Muest
 - **Información del sistema**: sistema operativo, procesador, memoria, gráficas, volúmenes y alimentación.
 - **Monitorización en vivo**: procesador por núcleo, memoria, paginación, uso de GPU y memoria de vídeo, discos, red, batería y procesos más activos. La temperatura y el consumo de NVIDIA son opcionales.
 - **Procesos**: lista, búsqueda, orden y árbol.
+- **Optimizaciones** para juegos, rendimiento, batería y privacidad. Cada una muestra los valores exactos, guarda los anteriores y los restaura.
+- **Juegos**: optimizaciones activas solo mientras el juego se ejecuta.
+- **Limpieza** de temporales antiguos, volcados de errores y cachés.
+- **Programas de inicio** y aplicaciones instaladas.
+- **Diagnóstico** basado en mediciones.
 - **Capacidades**: qué lecturas admite este equipo, comprobadas al hacerlas.
 - **Línea de comandos** en inglés, español y portugués de Brasil, con `--json` para scripts.
 - **Modo portable**: todos los datos quedan junto al programa.
@@ -28,9 +33,26 @@ optimizer monitor --interval 2000
 optimizer processes --sort memory --limit 10
 optimizer processes --tree
 optimizer capabilities
+optimizer diagnose
 optimizer config show
 optimizer config set language es
 ```
+
+Los comandos que cambian algo muestran una vista previa hasta que añades `--yes`:
+
+```sh
+optimizer optimizations
+optimizer apply --profile privacy
+optimizer apply --profile privacy --yes
+optimizer history
+optimizer restore --all
+optimizer clean
+optimizer startup list
+optimizer games add juego.exe
+optimizer games watch
+```
+
+La limpieza es la única acción que no se puede deshacer. Activar o desactivar un programa de inicio, restaurar y editar juegos tienen efecto inmediato.
 
 Añade `--json` a cualquier comando. `optimizer help` muestra todas las opciones.
 

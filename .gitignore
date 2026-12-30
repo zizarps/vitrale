@@ -2,3 +2,6 @@
 /dist/
 /data/
 *.log
+
+# Written by the Tauri build.
+/apps/desktop/gen/

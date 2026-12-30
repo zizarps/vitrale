@@ -7,8 +7,8 @@ pub mod linux;
 mod windows;
 
 use optimizer_shared::{
-    CpuInfo, GpuInfo, MemoryInfo, OsFamily, OsInfo, PowerStatus, Reading, StorageKind, SystemInfo,
-    UnavailableReason, VolumeInfo,
+    CpuInfo, GpuInfo, InstalledApp, MemoryInfo, OsFamily, OsInfo, PowerStatus, Reading,
+    StorageKind, SystemInfo, UnavailableReason, VolumeInfo,
 };
 use sysinfo::{CpuRefreshKind, DiskKind, DiskRefreshKind, Disks, MemoryRefreshKind, System};
 
@@ -107,6 +107,20 @@ pub fn power_status() -> PowerStatus {
             battery: None,
         })
     }
+}
+
+/// Applications registered in the system, sorted by name.
+pub fn installed_apps() -> Vec<InstalledApp> {
+    #[cfg(windows)]
+    let mut apps = windows::installed_apps();
+    #[cfg(target_os = "linux")]
+    let mut apps = linux::installed_apps();
+    #[cfg(not(any(windows, target_os = "linux")))]
+    let mut apps = Vec::new();
+    apps.sort_by_cached_key(|app: &InstalledApp| (app.name.to_lowercase(), app.version.clone()));
+    // Some installers register the same application twice.
+    apps.dedup_by(|a, b| a.name == b.name && a.version == b.version);
+    apps
 }
 
 /// Preferred language announced by the system, for example `es-CL`.

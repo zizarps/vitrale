@@ -7,8 +7,8 @@ use std::fs;
 use std::path::Path;
 
 use optimizer_shared::{
-    Battery, DesktopSession, DisplayServer, DistroFamily, GpuInfo, GpuKind, PowerSource,
-    PowerStatus, Reading, UnavailableReason,
+    Battery, DesktopSession, DisplayServer, DistroFamily, GpuInfo, GpuKind, InstalledApp,
+    PowerSource, PowerStatus, Reading, UnavailableReason,
 };
 
 /// Reads a sysfs attribute without its trailing newline.
@@ -203,6 +203,68 @@ pub fn entries(directory: &Path) -> Vec<std::path::PathBuf> {
     paths
 }
 
+/// Reads the first package manager found. Flatpak and snap are not included.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code, reason = "Linux only"))]
+pub(crate) fn installed_apps() -> Vec<InstalledApp> {
+    const QUERIES: [(&str, &[&str]); 3] = [
+        (
+            "dpkg-query",
+            &[
+                "-W",
+                "-f",
+                "${Package}\t${Version}\t${Maintainer}\t${Installed-Size}\n",
+            ],
+        ),
+        ("pacman", &["-Q"]),
+        (
+            "rpm",
+            &[
+                "-qa",
+                "--qf",
+                "%{NAME}\t%{VERSION}-%{RELEASE}\t%{VENDOR}\t%{SIZE}\n",
+            ],
+        ),
+    ];
+    QUERIES
+        .iter()
+        .find_map(|(program, arguments)| {
+            let output = std::process::Command::new(program)
+                .args(*arguments)
+                .env("LC_ALL", "C")
+                .stdin(std::process::Stdio::null())
+                .output()
+                .ok()
+                .filter(|output| output.status.success())?;
+            // dpkg reports KiB and rpm bytes.
+            let unit = if *program == "dpkg-query" { 1024 } else { 1 };
+            Some(parse_packages(
+                &String::from_utf8_lossy(&output.stdout),
+                unit,
+            ))
+        })
+        .unwrap_or_default()
+}
+
+fn parse_packages(list: &str, size_unit: u64) -> Vec<InstalledApp> {
+    list.lines()
+        .filter_map(|line| {
+            let mut fields = line
+                .split(if line.contains('\t') { '\t' } else { ' ' })
+                .map(|field| Some(field).filter(|text| !text.is_empty() && *text != "(none)"));
+            Some(InstalledApp {
+                name: fields.next()??.to_owned(),
+                version: fields.next().flatten().map(str::to_owned),
+                publisher: fields.next().flatten().map(str::to_owned),
+                size_bytes: fields
+                    .next()
+                    .flatten()
+                    .and_then(|size| size.parse::<u64>().ok())
+                    .map(|size| size.saturating_mul(size_unit)),
+            })
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -334,5 +396,15 @@ mod tests {
             found[0].dedicated_memory_bytes.reason(),
             Some(UnavailableReason::NotExposedByHardware)
         );
+    }
+
+    #[test]
+    fn package_lists() {
+        let apps = parse_packages("vim\t2:9.1\tDebian Vim <a@b>\t4000\nx\t1\t(none)\t\n", 1024);
+        assert_eq!(apps[0].size_bytes, Some(4_096_000));
+        assert_eq!(apps[1].publisher, None);
+        assert_eq!(apps[1].size_bytes, None);
+        let apps = parse_packages("linux 6.18-1\n", 1);
+        assert_eq!(apps[0].version.as_deref(), Some("6.18-1"));
     }
 }

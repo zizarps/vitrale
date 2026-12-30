@@ -2,7 +2,8 @@
 
 ```text
 apps/cli ──────┐
-desktop (next) ┴─> core ─> monitoring ─> system ─> shared
+apps/desktop ──┴─> core ─> monitoring ─> system ─> shared
+                    └────> engine ─────────────────┘
 ```
 
 | Crate | Responsibility |
@@ -10,17 +11,19 @@ desktop (next) ┴─> core ─> monitoring ─> system ─> shared
 | `shared` | Types that cross the boundary: readings, snapshots, errors, translation keys. Only depends on serde. |
 | `system` | Operating system, session and hardware. |
 | `monitoring` | Samples with rates, processes, background monitor. |
-| `core` | `Engine`, the only entry point: paths, configuration, logging, translations. |
+| `engine` | Everything that modifies the system: optimizations, history, startup entries, cleaning. |
+| `core` | `Engine`, the only entry point: paths, configuration, logging, translations, diagnostics, games. |
 | `apps/cli` | Presents what `core` returns. |
+| `apps/desktop` | Tauri commands and events over `core`. The interface goes in its `ui` folder. |
 
-A crate is added when there is code for it. The optimizer, cleaner and backup crates do not exist yet.
+A crate is added when it separates something. Optimizations, history and startup entries share the same mechanism, so they are one crate.
 
 ## Rules
 
 - **Interfaces use `core` only.** They hold no logic, and `core` knows nothing about them.
 - **The backend returns translation keys**, not sentences.
 - **Missing data is explicit.** `Reading<T>` is a value or a reason.
-- **Reading never writes.** Without `config set`, no file or folder is created.
+- **Reading never writes.** Only commands that change something create files.
 - **Platform code stays in `windows.rs` and `linux.rs`.** Linux readers take the file system root as a parameter, so their tests run anywhere.
 
 ## Monitoring
@@ -40,6 +43,8 @@ A crate is added when there is code for it. The optimizer, cleaner and backup cr
 
 On Linux, GPU data comes from sysfs because `sysinfo` loads NVML on each refresh when there is an NVIDIA card.
 
+Threads of the desktop application never emit events themselves. Emitting may need the main thread, which waits for those threads when the application closes. A separate thread that nobody waits for delivers the events.
+
 ## Graphical interface: Tauri 2
 
 | Option | For | Against |
@@ -50,7 +55,7 @@ On Linux, GPU data comes from sysfs because `sysinfo` loads NVML on each refresh
 
 Tauri 2 is the choice, with two warnings:
 
-- The goal of 100 MB including WebView2 **has not been measured** and is the main risk. Published comparisons disagree, and there are reports of use similar to Electron on Windows. Measure an empty window before building on it.
+- WebView2 needs about 77 MiB for an [empty page](BENCHMARKS.md), which leaves very little of the goal of 100 MB.
 - Native window blur [is not available on Linux](https://docs.rs/window-vibrancy/). The design needs an opaque alternative there.
 
 React or Svelte is a decision for the interface contributor: the contract is plain TypeScript. Svelte adds less runtime code.

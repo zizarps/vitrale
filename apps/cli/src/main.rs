@@ -1,5 +1,6 @@
 //! Command line interface. It only presents what `optimizer-core` provides.
 
+mod changes;
 mod output;
 mod views;
 
@@ -42,6 +43,30 @@ enum Command {
     Processes(ProcessArgs),
     /// Show what this machine is able to measure
     Capabilities(Window),
+    /// Report problems found in real measurements
+    Diagnose(Window),
+    /// List optimizations, their state and what they would change
+    Optimizations,
+    /// Apply optimizations. Without --yes, only show what would change
+    Apply(changes::ApplyArgs),
+    /// Undo changes made by this program
+    Restore(changes::RestoreArgs),
+    /// List the changes made by this program
+    History,
+    /// Delete old temporary files. Without --yes, only show what would be deleted
+    Clean(changes::CleanArgs),
+    /// List or change the programs that start with the session
+    Startup {
+        #[command(subcommand)]
+        action: changes::StartupAction,
+    },
+    /// List installed applications
+    Apps,
+    /// Apply optimizations only while a game runs
+    Games {
+        #[command(subcommand)]
+        action: changes::GamesAction,
+    },
     /// Read or change the configuration
     Config {
         #[command(subcommand)]
@@ -193,6 +218,27 @@ fn run(cli: &Cli) -> Result<(), Failure> {
                 views::capabilities(text, &capabilities);
             })?;
         }
+        Command::Diagnose(window) => {
+            let findings = engine.diagnose(window.duration())?;
+            out.show(&findings, |text| views::findings(text, &findings))?;
+        }
+        Command::Optimizations => {
+            let list = engine.optimizations()?;
+            out.show(&list, |text| views::optimizations(text, &list))?;
+        }
+        Command::Apply(arguments) => changes::apply(&engine, arguments, &mut out)?,
+        Command::Restore(arguments) => changes::restore(&engine, arguments, &mut out)?,
+        Command::History => {
+            let history = engine.history()?;
+            out.show(&history, |text| views::history(text, &history))?;
+        }
+        Command::Clean(arguments) => changes::clean(&engine, arguments, &mut out)?,
+        Command::Startup { action } => changes::startup(&engine, action, &mut out)?,
+        Command::Apps => {
+            let apps = engine.installed_apps();
+            out.show(&apps, |text| views::apps(text, &apps))?;
+        }
+        Command::Games { action } => changes::games(&engine, action, &mut out)?,
         Command::Config { action } => match action {
             ConfigAction::Show => out.show(engine.config(), |text| {
                 views::config(text, engine.config());

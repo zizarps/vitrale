@@ -40,6 +40,11 @@ jobs:
         with:
           persist-credentials: false
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install the libraries of the desktop application
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libwebkit2gtk-4.1-dev libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev
       - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
       - run: cargo test --workspace --locked
       - name: Run the binary on a real system
@@ -48,6 +53,10 @@ jobs:
           cargo run --quiet --locked -- info
           cargo run --quiet --locked -- status
           cargo run --quiet --locked -- capabilities
+          cargo run --quiet --locked -- optimizations
+          cargo run --quiet --locked -- clean
+          cargo run --quiet --locked -- startup list
+          cargo run --quiet --locked -- diagnose
 
   contracts:
     runs-on: ubuntu-latest
@@ -71,6 +80,11 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.95 --profile minimal
+      - name: Install the libraries of the desktop application
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libwebkit2gtk-4.1-dev libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev
       - run: cargo +1.95 check --workspace --locked
 
   dependencies:

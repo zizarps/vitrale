@@ -1,7 +1,8 @@
 use std::mem::size_of;
 
 use optimizer_shared::{
-    Battery, GpuInfo, GpuKind, PowerSource, PowerStatus, Reading, UnavailableReason, WindowsInfo,
+    Battery, GpuInfo, GpuKind, InstalledApp, PowerSource, PowerStatus, Reading, UnavailableReason,
+    WindowsInfo,
 };
 use windows::Wdk::Graphics::Direct3D::{
     D3DKMT_ADAPTERTYPE, D3DKMT_CLOSEADAPTER, D3DKMT_OPENADAPTERFROMLUID, D3DKMT_QUERYADAPTERINFO,
@@ -14,7 +15,7 @@ use windows::Win32::Graphics::Dxgi::{
 };
 use windows::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
 use windows::core::Interface;
-use windows_registry::LOCAL_MACHINE;
+use windows_registry::{CURRENT_USER, Key, LOCAL_MACHINE};
 
 const CURRENT_VERSION: &str = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
 const FIRST_WINDOWS_11_BUILD: u32 = 22_000;
@@ -50,6 +51,46 @@ pub(crate) const fn product_name(build: u32, server: bool) -> &'static str {
     } else {
         "Windows"
     }
+}
+
+pub(crate) fn installed_apps() -> Vec<InstalledApp> {
+    const UNINSTALL: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall";
+    const UNINSTALL_32: &str = r"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall";
+
+    let mut apps = Vec::new();
+    for (root, path) in [
+        (LOCAL_MACHINE, UNINSTALL),
+        (LOCAL_MACHINE, UNINSTALL_32),
+        (CURRENT_USER, UNINSTALL),
+    ] {
+        let Ok(list) = root.open(path) else {
+            continue;
+        };
+        let Ok(names) = list.keys() else {
+            continue;
+        };
+        apps.extend(
+            names
+                .filter_map(|name| list.open(name).ok())
+                .filter_map(|key| installed_app(&key)),
+        );
+    }
+    apps
+}
+
+fn installed_app(key: &Key) -> Option<InstalledApp> {
+    let text = |name: &str| key.get_string(name).ok().filter(|text| !text.is_empty());
+    let number = |name: &str| key.get_u32(name).ok();
+    // Components and updates that Windows itself hides from its list.
+    if number("SystemComponent") == Some(1) || text("ParentKeyName").is_some() {
+        return None;
+    }
+    Some(InstalledApp {
+        name: text("DisplayName")?,
+        version: text("DisplayVersion"),
+        publisher: text("Publisher"),
+        size_bytes: number("EstimatedSize").map(|kib| u64::from(kib) * 1024),
+    })
 }
 
 pub(crate) fn user_locale() -> Option<String> {

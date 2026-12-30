@@ -53,6 +53,11 @@ impl Catalog {
             })
     }
 
+    /// Every text by key, for interfaces that translate on their own.
+    pub fn into_entries(self) -> BTreeMap<String, String> {
+        self.0
+    }
+
     /// Translates a key without parameters. An unknown key is returned as is.
     pub fn text<'a>(&'a self, key: &'a str) -> &'a str {
         self.0.get(key).map_or(key, String::as_str)
@@ -85,7 +90,11 @@ impl Catalog {
 mod tests {
     use std::collections::BTreeSet;
 
-    use optimizer_shared::{CapabilityId, ErrorCode, UnavailableReason};
+    use optimizer_engine::catalog::{DEFINITIONS, Platform, profiles};
+    use optimizer_engine::cleanup::KINDS;
+    use optimizer_shared::{
+        CapabilityId, ErrorCode, OptimizationState, RecordStatus, Severity, UnavailableReason,
+    };
 
     use super::*;
 
@@ -126,6 +135,37 @@ mod tests {
             .chain(ErrorCode::ALL.map(ErrorCode::key))
             .chain(CapabilityId::ALL.map(CapabilityId::key));
         for key in keys {
+            assert!(english.contains_key(key), "{key}");
+        }
+        for item in DEFINITIONS {
+            for field in ["name", "description"] {
+                let key = format!("optimization.{}.{field}", item.id);
+                assert!(english.contains_key(&key), "{key}");
+            }
+            for key in [item.category.key(), item.risk.key()] {
+                assert!(english.contains_key(key), "{key}");
+            }
+        }
+        for (kind, ..) in KINDS {
+            for field in ["name", "description"] {
+                let key = format!("cleanup.{kind}.{field}");
+                assert!(english.contains_key(&key), "{key}");
+            }
+        }
+        for profile in profiles(Platform::CURRENT) {
+            assert!(english.contains_key(&format!("profile.{}", profile.id)));
+        }
+        for key in [
+            OptimizationState::NotApplied.key(),
+            OptimizationState::Applied.key(),
+            OptimizationState::Unsupported.key(),
+            Severity::Info.key(),
+            Severity::Warning.key(),
+            Severity::Critical.key(),
+        ]
+        .into_iter()
+        .chain(RecordStatus::ALL.map(RecordStatus::key))
+        {
             assert!(english.contains_key(key), "{key}");
         }
     }

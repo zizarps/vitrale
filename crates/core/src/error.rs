@@ -1,6 +1,7 @@
 use std::io;
 use std::path::PathBuf;
 
+use optimizer_engine::EngineError;
 use optimizer_shared::{ErrorCode, ErrorReport, LocalizedText};
 
 /// Any failure of the core. Convert it with [`CoreError::report`] to show it.
@@ -51,6 +52,9 @@ pub enum CoreError {
     /// The operating system did not provide the information.
     #[error("system query failed: {0}")]
     System(String),
+    /// A change was refused or failed.
+    #[error(transparent)]
+    Change(#[from] EngineError),
     /// Logging could not start.
     #[error("logging cannot start: {0}")]
     Logging(String),
@@ -66,6 +70,16 @@ impl CoreError {
         Self::System(error.to_string())
     }
 
+    /// The identifier is not available on this system.
+    pub fn unknown_item(id: &str) -> Self {
+        EngineError::UnknownItem(id.to_owned()).into()
+    }
+
+    /// Whether the machine simply lacks the setting.
+    pub const fn is_not_supported(&self) -> bool {
+        matches!(self, Self::Change(EngineError::NotSupported { .. }))
+    }
+
     /// Stable identifier of the failure.
     pub const fn code(&self) -> ErrorCode {
         match self {
@@ -76,6 +90,16 @@ impl CoreError {
             Self::InvalidValue { .. } => ErrorCode::InvalidValue,
             Self::UnknownSetting(_) => ErrorCode::UnknownSetting,
             Self::System(_) => ErrorCode::System,
+            Self::Change(error) => match error {
+                EngineError::Elevated => ErrorCode::Elevated,
+                EngineError::UnknownItem(_) => ErrorCode::UnknownItem,
+                EngineError::NotSupported { .. } => ErrorCode::NotSupported,
+                EngineError::Conflict { .. } => ErrorCode::Conflict,
+                EngineError::ChangedExternally { .. } => ErrorCode::ChangedExternally,
+                EngineError::Busy => ErrorCode::Busy,
+                EngineError::ChangeFailed { .. } => ErrorCode::ChangeFailed,
+                EngineError::Io { .. } => ErrorCode::Io,
+            },
             Self::Logging(_) => ErrorCode::Logging,
         }
     }
@@ -96,6 +120,17 @@ impl CoreError {
                 .with("value", value)
                 .with("expected", expected),
             Self::UnknownSetting(name) => message.with("setting", name),
+            Self::Change(error) => match error {
+                EngineError::Elevated | EngineError::Busy => message,
+                EngineError::UnknownItem(item) => message.with("item", item),
+                EngineError::NotSupported { target, .. }
+                | EngineError::ChangedExternally { target }
+                | EngineError::ChangeFailed { target, .. } => message.with("target", target),
+                EngineError::Conflict { subject, record } => {
+                    message.with("item", subject).with("record", record)
+                }
+                EngineError::Io { path, .. } => message.with("path", path.display()),
+            },
             Self::DataDirectory(_) | Self::System(_) | Self::Logging(_) => message,
         };
         ErrorReport {

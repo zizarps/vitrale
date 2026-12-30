@@ -46,10 +46,12 @@ fn own_process_is_listed_with_its_path() {
         .iter()
         .find(|process| process.pid == std::process::id())
         .expect("own process");
+    // The program may have been started through a link.
+    let listed = own.executable.as_deref().expect("path");
     let expected = std::env::current_exe().expect("current executable");
     assert_eq!(
-        own.executable.as_deref().map(str::to_lowercase),
-        Some(expected.to_string_lossy().to_lowercase())
+        std::fs::canonicalize(listed).expect("listed path"),
+        std::fs::canonicalize(expected).expect("expected path")
     );
 }
 

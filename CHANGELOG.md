@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ### Added
 
 - System information, resource monitoring and process list for Windows and Linux.
+- Reversible optimizations with preview, history and exact restore, and four profiles.
+- Cleaning of old temporary files, crash dumps, error reports and caches.
+- Startup programs and list of installed applications.
+- Optimizations that are active only while a game runs.
+- Diagnostics based on measurements.
+- Desktop application with the commands for the graphical interface.
 - Capability report based on real readings.
 - Command line interface with text and JSON output.
 - English, Spanish and Brazilian Portuguese translations.

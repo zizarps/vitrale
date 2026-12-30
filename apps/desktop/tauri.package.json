@@ -1,0 +1,8 @@
+{
+  "bundle": {
+    "resources": {
+      "../../LICENSE": "LICENSE",
+      "../../dist/THIRD-PARTY-LICENSES.txt": "THIRD-PARTY-LICENSES.txt"
+    }
+  }
+}

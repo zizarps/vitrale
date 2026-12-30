@@ -21,10 +21,27 @@ The log is off by default. When enabled, it stays on the machine and is limited 
 - Programs are not signed. The checksums detect damage, not a compromised build.
 - A portable folder that others can write to is not protected: they could replace the program itself.
 
-## Required before anything modifies the system
+## Changes to the system
 
-- **Closed list of actions.** An interface or an imported profile can only name a known action, never a command, a registry path or a file.
-- **Elevation for one operation**, not for the whole program. The elevated part validates everything again.
-- **Backup first**, on disk, so an interrupted change can be restored at the next start.
-- **One change at a time** between processes.
-- **Safe deletion.** Work from open handles, do not follow symbolic links, junctions or other reparse points, and check the final path against the allowed folder. Do not clean user-writable folders with elevated rights: that is how the BleachBit escalation worked.
+- **Closed list.** An interface names an optimization, a startup entry or a kind of file. There is no way to pass a command, a registry path or a directory.
+- **Current user only.** Nothing asks for administrator rights, and changing anything while elevated is refused. With elevation the settings could belong to another account.
+- **Backup first**, flushed to disk before the first write.
+- **Records are checked.** A record in `history` that names a setting outside the closed list is rejected.
+- **One change at a time**, with a lock the system releases after a crash.
+
+On Linux, `powerprofilesctl`, `gsettings` and the package manager are run with fixed arguments and without a shell. They are found through `PATH`, like any command of the user.
+
+## Deleting files
+
+Deleted files cannot be recovered, so the command line only shows them unless `--yes` is given.
+
+- Only fixed directories below the local data or cache directory of the user.
+- Each direct child is removed whole or not at all. It stays if anything inside is recent, is a link or junction, or cannot be read.
+- The item is renamed first, which fails on Windows if a program has it open.
+- Deletion uses `remove_dir_all` of the Rust standard library, which does not follow links that appear meanwhile.
+- Running elevated is refused, so another program of the user gains nothing by redirecting a deletion. That was the mechanism of the BleachBit escalation.
+
+## Desktop application
+
+- The interface can only call the listed commands and receive events. It has no access to files, the shell or the network.
+- The content security policy only allows files of the application.

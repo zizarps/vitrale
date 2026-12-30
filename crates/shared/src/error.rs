@@ -23,11 +23,25 @@ pub enum ErrorCode {
     System,
     /// The logging system could not start.
     Logging,
+    /// The operation must not run with administrator rights.
+    Elevated,
+    /// An identifier does not exist on this system.
+    UnknownItem,
+    /// This system lacks the setting.
+    NotSupported,
+    /// Another active change affects the same setting.
+    Conflict,
+    /// The value was modified after this program changed it.
+    ChangedExternally,
+    /// Another change is in progress.
+    Busy,
+    /// A value could not be written or did not keep its value.
+    ChangeFailed,
 }
 
 impl ErrorCode {
     /// Every code, used to check translations.
-    pub const ALL: [Self; 8] = [
+    pub const ALL: [Self; 15] = [
         Self::DataDirectory,
         Self::Io,
         Self::ConfigInvalid,
@@ -36,6 +50,13 @@ impl ErrorCode {
         Self::UnknownSetting,
         Self::System,
         Self::Logging,
+        Self::Elevated,
+        Self::UnknownItem,
+        Self::NotSupported,
+        Self::Conflict,
+        Self::ChangedExternally,
+        Self::Busy,
+        Self::ChangeFailed,
     ];
 
     /// Translation key of the error message.
@@ -49,6 +70,13 @@ impl ErrorCode {
             Self::UnknownSetting => "error.unknown_setting",
             Self::System => "error.system",
             Self::Logging => "error.logging",
+            Self::Elevated => "error.elevated",
+            Self::UnknownItem => "error.unknown_item",
+            Self::NotSupported => "error.not_supported",
+            Self::Conflict => "error.conflict",
+            Self::ChangedExternally => "error.changed_externally",
+            Self::Busy => "error.busy",
+            Self::ChangeFailed => "error.change_failed",
         }
     }
 }

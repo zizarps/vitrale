@@ -97,6 +97,16 @@ impl DataPaths {
         self.root.join("config.toml")
     }
 
+    /// Directory with the record of changes. It may not exist.
+    pub fn history_directory(&self) -> PathBuf {
+        self.root.join("history")
+    }
+
+    /// File with the games of the user. It may not exist.
+    pub fn games_file(&self) -> PathBuf {
+        self.root.join("games.json")
+    }
+
     /// Directory for log files. It may not exist.
     pub fn log_directory(&self) -> PathBuf {
         self.root.join("logs")

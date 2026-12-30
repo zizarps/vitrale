@@ -1,0 +1,23 @@
+[package]
+name = "optimizer-engine"
+description = "Reversible changes: optimizations, startup entries and cleaning"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+optimizer-shared = { version = "0.1.0", path = "../shared" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tempfile = "3.27.0"
+thiserror = "2.0.27"
+tracing = "0.1.45"
+
+[target."cfg(windows)".dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Com", "Win32_System_Power", "Win32_System_Registry", "Win32_UI_Shell"] }
+windows-registry = "0.6"

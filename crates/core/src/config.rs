@@ -6,7 +6,9 @@ use std::str::FromStr;
 
 use serde::{Deserialize, Serialize};
 
-use crate::{CoreError, storage};
+use optimizer_engine::storage::write_atomic;
+
+use crate::CoreError;
 
 const SCHEMA_VERSION: i64 = 1;
 const INTERVAL_MS: RangeInclusive<u64> = 250..=60_000;
@@ -181,7 +183,7 @@ impl Config {
             path: path.to_owned(),
             detail: error.to_string(),
         })?;
-        storage::write_atomic(path, text.as_bytes())
+        write_atomic(path, text.as_bytes()).map_err(CoreError::io(path))
     }
 
     /// Changes one setting by its dotted name.

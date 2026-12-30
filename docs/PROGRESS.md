@@ -9,10 +9,15 @@ Actualizado: 2026-12-29. Leer esto primero al retomar el proyecto.
 | 0. Planificación | Hecha |
 | 1. Fundaciones | Hecha. El CI está escrito, pero nunca se ha ejecutado en GitHub |
 | 2. Información y monitorización | Hecha en Windows 11; Linux sin ejecutar |
-| 3 a 8 | Sin empezar |
+| 3. Motor de cambios | Hecha |
+| 4. Limpieza y mantenimiento | Hecha: temporales, volcados, cachés, inicio y lista de aplicaciones |
+| 5. Optimizaciones y perfiles | Hecha: 8 en Windows y 4 en Linux |
+| 6. Juegos y diagnóstico | Hecha |
+| 7. Interfaz gráfica | Comandos listos en `apps/desktop`. Falta el diseño del colaborador |
+| 8. Distribución | Paquete portable probado. Instaladores y publicación escritos, sin publicar nada |
 
-Nada modifica el sistema todavía: todas las funciones son de solo lectura,
-salvo `config set`, que escribe el archivo de configuración propio.
+Todo cambio muestra antes una vista previa, guarda los valores anteriores y se puede
+restaurar. La única excepción es la limpieza, que borra de forma permanente.
 
 Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FRONTEND_INTEGRATION.md](FRONTEND_INTEGRATION.md).
 
@@ -27,22 +32,41 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
   prueba marca 28 °C, que no es la CPU; leerla bien exige un driver de kernel.
 - **NVML desactivado por defecto**: consultarlo puede mantener despierta la GPU
   dedicada de un portátil. Se activa con `monitoring.nvidia_sensors`.
-- **Limpiador (fase 4)**: BleachBit tuvo una escalada de privilegios por junctions
-  (CVE-2026-55567). Hay que borrar por handle, sin seguir enlaces, y sin elevar.
+- **Sin permisos de administrador**: el motor solo toca ajustes y archivos del usuario
+  y se niega a trabajar elevado. Evita la escalada por junctions que sufrió BleachBit
+  (CVE-2026-55567) y no hace falta un proceso auxiliar con privilegios.
+- **Limpieza por elementos completos**: una carpeta de temporales se borra entera o no se
+  toca, según su contenido más reciente.
+- **"Contenido sugerido" de Windows descartado**: no hay documentación de Microsoft.
+- **Sesión de juego**: vigila el proceso en vez de lanzar el juego, para no aceptar rutas
+  ni comandos.
+- **Licencias de Tauri**: algunas dependencias son MPL-2.0. Se usan sin modificar y cada
+  paquete incluye los avisos de terceros.
 
 ## Verificado en Windows 11 (compilación 26300)
 
 - Pruebas, clippy, formato y `cargo deny check`.
 - Compila con Rust 1.95, el mínimo declarado.
+- Tamaños de limpieza contrastados con los reales.
+- La aplicación de escritorio muestra datos reales y termina al cerrar la ventana.
+- Memoria con WebView2 y una página vacía: 88 MiB. El objetivo de 100 MB queda muy justo.
 - Lecturas contrastadas con WMI y `nvidia-smi`.
 - Consumo propio: [BENCHMARKS.md](BENCHMARKS.md).
 
+## No verificado
+
+- Aplicar optimizaciones sobre los ajustes reales. Las pruebas usan memoria, una clave
+  temporal del registro y directorios temporales.
+- Linux en un equipo real, Windows 10 y la compilación con MSVC.
+- Los flujos de CI y de publicación, nunca ejecutados en GitHub.
+
 ## Pendiente
 
-1. Primer push y primera ejecución del CI. El trabajo de Ubuntu será la primera vez que el programa se ejecute en Linux.
+1. Primer push y primera ejecución del CI.
 2. Probar en Windows 10 y en un Linux con hardware real.
-3. Confirmar el nombre del proyecto y el titular del copyright en `LICENSE`.
-4. Localizar el repositorio o la rama del colaborador de diseño.
+3. Confirmar el nombre, el titular del copyright y el identificador
+   `io.github.zizarps.optimizer` de `apps/desktop/tauri.conf.json`.
+4. Localizar el repositorio o la rama del colaborador de diseño. Su trabajo reemplaza
+   `apps/desktop/ui` y los iconos provisionales.
 5. Activar "Private vulnerability reporting" en GitHub; `SECURITY.md` depende de ello.
-6. Medir una ventana vacía de Tauri 2 antes de comprometer el objetivo de 100 MB.
-7. Fase 3: motor de optimizaciones. Requisitos en [OPTIMIZATIONS.md](OPTIMIZATIONS.md) y [SECURITY_MODEL.md](SECURITY_MODEL.md).
+6. Firmar los instaladores de Windows, si hay certificado.

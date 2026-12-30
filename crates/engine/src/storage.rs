@@ -1,23 +1,20 @@
 use std::fs;
-use std::io::Write;
+use std::io::{self, Write};
 use std::path::Path;
-
-use crate::CoreError;
 
 /// Replaces a file so that readers see either the old or the new content.
 ///
 /// The new content is flushed to a temporary file in the same directory and
 /// then renamed, so a crash or a full disk never leaves a truncated file.
-pub(crate) fn write_atomic(path: &Path, content: &[u8]) -> Result<(), CoreError> {
+pub fn write_atomic(path: &Path, content: &[u8]) -> io::Result<()> {
     let directory = path
         .parent()
-        .ok_or_else(|| CoreError::DataDirectory(path.display().to_string()))?;
-    fs::create_dir_all(directory).map_err(CoreError::io(directory))?;
-    let mut file = tempfile::NamedTempFile::new_in(directory).map_err(CoreError::io(directory))?;
-    file.write_all(content).map_err(CoreError::io(path))?;
-    file.as_file().sync_all().map_err(CoreError::io(path))?;
-    file.persist(path)
-        .map_err(|error| CoreError::io(path)(error.error))?;
+        .ok_or_else(|| io::Error::from(io::ErrorKind::InvalidInput))?;
+    fs::create_dir_all(directory)?;
+    let mut file = tempfile::NamedTempFile::new_in(directory)?;
+    file.write_all(content)?;
+    file.as_file().sync_all()?;
+    file.persist(path).map_err(|error| error.error)?;
     Ok(())
 }
 

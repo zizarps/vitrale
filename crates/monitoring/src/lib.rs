@@ -13,7 +13,7 @@ mod windows;
 
 pub use capabilities::capabilities;
 pub use monitor::{MAX_INTERVAL, MIN_INTERVAL, Monitor};
-pub use processes::{ProcessSort, build_tree, sort_processes};
+pub use processes::{ProcessSort, build_tree, process_names, sort_processes};
 pub use sampler::{Sampler, SamplerOptions};
 
 /// Failure to start sampling.

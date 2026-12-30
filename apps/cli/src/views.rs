@@ -1,7 +1,8 @@
-use optimizer_core::{Config, DataPaths, InstallMode, SETTINGS};
+use optimizer_core::{Config, DataPaths, GameEvent, InstallMode, SETTINGS};
 use optimizer_shared::{
-    Capability, GpuKind, LocalizedText, PowerSource, PowerStatus, ProcessInfo, ProcessNode,
-    Reading, SensorSample, Snapshot, SystemInfo,
+    Capability, ChangeRecord, CleanupReport, Finding, GameProfile, GpuKind, InstalledApp,
+    LocalizedText, Optimization, PowerSource, PowerStatus, ProcessInfo, ProcessNode, Reading,
+    RecordStatus, SensorSample, Snapshot, StartupEntry, SystemInfo, ValueChange,
 };
 
 use crate::output::{Text, bytes, duration};
@@ -276,4 +277,194 @@ pub(crate) fn saved(text: &mut Text<'_>, name: &str, value: &str) {
             .with("value", value),
     );
     text.line(&line);
+}
+
+pub(crate) fn findings(text: &mut Text<'_>, findings: &[Finding]) {
+    if findings.is_empty() {
+        text.line(&text.tr("diagnosis.none"));
+    }
+    for finding in findings {
+        let line = format!(
+            "{}: {}",
+            text.tr(finding.severity.key()),
+            text.format(&finding.message)
+        );
+        text.line(&line);
+    }
+}
+
+fn value_changes(text: &mut Text<'_>, changes: &[ValueChange]) {
+    for change in changes {
+        let missing = text.tr("changes.missing_value");
+        let from = change.from.as_ref().unwrap_or(&missing);
+        let to = change.to.as_ref().unwrap_or(&missing);
+        // Whole files are values too, and only their name is useful here.
+        let line = if from.contains('\n') || to.contains('\n') {
+            format!("    {}", change.target)
+        } else {
+            format!("    {}: {from} -> {to}", change.target)
+        };
+        text.line(&line);
+    }
+}
+
+pub(crate) fn optimizations(text: &mut Text<'_>, list: &[Optimization]) {
+    for item in list {
+        let line = format!(
+            "{} [{}]\n  {}: {}\n  {} / {}",
+            item.id,
+            text.tr(item.state.key()),
+            text.tr(&format!("optimization.{}.name", item.id)),
+            text.tr(&format!("optimization.{}.description", item.id)),
+            text.tr(item.category.key()),
+            text.tr(item.risk.key()),
+        );
+        text.line(&line);
+        value_changes(text, &item.changes);
+    }
+}
+
+pub(crate) fn preview(text: &mut Text<'_>, list: &[Optimization]) {
+    optimizations(text, list);
+    text.line(&text.tr("changes.preview"));
+}
+
+/// Name of an optimization, or the technical subject of any other change.
+fn subject(text: &Text<'_>, subject: &str) -> String {
+    let key = format!("optimization.{subject}.name");
+    let name = text.tr(&key);
+    if name == key {
+        subject.to_owned()
+    } else {
+        name
+    }
+}
+
+pub(crate) fn unchanged(text: &mut Text<'_>, id: &str) {
+    let message = LocalizedText::new("changes.already").with("item", subject(text, id));
+    text.line(&text.format(&message));
+}
+
+pub(crate) fn changed(text: &mut Text<'_>, record: &ChangeRecord) {
+    let key = if record.status == RecordStatus::Restored {
+        "changes.restored"
+    } else {
+        "changes.applied"
+    };
+    let message = LocalizedText::new(key)
+        .with("item", subject(text, &record.subject))
+        .with("record", &record.id);
+    text.line(&text.format(&message));
+}
+
+pub(crate) fn history(text: &mut Text<'_>, history: &[ChangeRecord]) {
+    if history.is_empty() {
+        text.line(&text.tr("changes.none"));
+    }
+    for record in history {
+        let line = format!(
+            "{} [{}] {}",
+            record.id,
+            text.tr(record.status.key()),
+            subject(text, &record.subject)
+        );
+        text.line(&line);
+        value_changes(text, &record.changes);
+    }
+}
+
+pub(crate) fn cleanup(text: &mut Text<'_>, reports: &[CleanupReport], deleted: bool) {
+    if reports.is_empty() {
+        text.line(&text.tr("cleanup.nothing"));
+        return;
+    }
+    for report in reports {
+        let count = |key: &str, count: u64| LocalizedText::new(key).with("count", count);
+        let mut line = format!(
+            "{} ({}{}): {}",
+            text.tr(&format!("cleanup.{}.name", report.id)),
+            report.id,
+            if report.default {
+                String::new()
+            } else {
+                format!(", {}", text.tr("cleanup.optional"))
+            },
+            text.format(&count("cleanup.found", report.items).with("size", bytes(report.bytes)))
+        );
+        for (key, value) in [
+            ("cleanup.skipped", report.skipped),
+            ("cleanup.failed", report.failed),
+        ] {
+            if value > 0 {
+                line.push_str(", ");
+                line.push_str(&text.format(&count(key, value)));
+            }
+        }
+        text.line(&line);
+        text.line(&format!(
+            "    {}",
+            text.tr(&format!("cleanup.{}.description", report.id))
+        ));
+    }
+    if !deleted {
+        text.line(&text.tr("cleanup.irreversible"));
+    }
+}
+
+pub(crate) fn startup(text: &mut Text<'_>, entries: &[StartupEntry]) {
+    for entry in entries {
+        let mut state = text.tr(if entry.enabled {
+            "startup.enabled"
+        } else {
+            "startup.disabled"
+        });
+        if !entry.can_change {
+            state = format!("{state}; {}", text.tr("startup.needs_admin"));
+        }
+        text.line(&format!("{} [{state}]\n    {}", entry.id, entry.command));
+    }
+}
+
+pub(crate) fn apps(text: &mut Text<'_>, apps: &[InstalledApp]) {
+    for app in apps {
+        text.line(&format!(
+            "{:<50} {:<20} {:>10}",
+            app.name,
+            app.version.as_deref().unwrap_or("—"),
+            app.size_bytes.map_or_else(|| "—".to_owned(), bytes)
+        ));
+    }
+}
+
+pub(crate) fn games(text: &mut Text<'_>, games: &[GameProfile]) {
+    if games.is_empty() {
+        text.line(&text.tr("games.none"));
+    }
+    for game in games {
+        text.line(&format!(
+            "{}: {}",
+            game.process,
+            game.optimizations.join(", ")
+        ));
+    }
+}
+
+pub(crate) fn game_event(text: &mut Text<'_>, event: &GameEvent) {
+    let message = match event {
+        GameEvent::Started { process, applied } => LocalizedText::new("games.started")
+            .with("process", process)
+            .with("count", applied.len()),
+        GameEvent::Ended { process, restored } => LocalizedText::new("games.ended")
+            .with("process", process)
+            .with("count", restored.len()),
+        GameEvent::Failed { item, detail } => LocalizedText::new("games.failed")
+            .with("item", item)
+            .with("detail", detail),
+    };
+    text.line(&text.format(&message));
+}
+
+/// A translated message with one value.
+pub(crate) fn message(text: &mut Text<'_>, key: &str, name: &str, value: &str) {
+    text.line(&text.format(&LocalizedText::new(key).with(name, value)));
 }

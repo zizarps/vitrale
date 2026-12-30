@@ -21,6 +21,15 @@
 | Power draw | NVIDIA | hwmon |
 | Battery | Yes | Yes |
 
+## Changes
+
+| Function | Windows | Linux |
+| --- | --- | --- |
+| Preview, startup list, applications | Tested | Compiles; parsers tested |
+| Apply and restore | Tested with memory and a temporary registry key. Not applied to the real settings | Tested with memory and simulated tools |
+| Cleaning | Tested on temporary directories. Sizes compared with the real ones | Same tests, not run on Linux |
+| Startup folder, scheduled tasks, services | No | Not applicable |
+
 **Processor temperature on Windows** needs a kernel driver. The ACPI thermal zone readable without one gave a constant 28 °C on the test laptop, so it is not presented as the processor temperature.
 
 **NVIDIA sensors** are off by default because polling them can keep the discrete GPU of a laptop awake. Enable them with `optimizer config set monitoring.nvidia_sensors true`.

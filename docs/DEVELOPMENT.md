@@ -4,7 +4,7 @@
 
 - Rust 1.95 or later, from [rustup](https://rustup.rs).
 - **Windows**: either the Visual Studio Build Tools with the C++ workload (`x86_64-pc-windows-msvc`, used by CI), or the GNU toolchain described below.
-- **Linux**: a C linker, for example `build-essential` or `base-devel`.
+- **Linux**: a C linker, for example `build-essential` or `base-devel`. The desktop application also needs the [Tauri libraries](https://v2.tauri.app/start/prerequisites/#linux).
 
 ### Windows without Visual Studio
 
@@ -20,18 +20,29 @@ Open a new terminal afterwards. WinLibs provides `dlltool` and the assembler it 
 | Task | Command |
 | --- | --- |
 | Run | `cargo run -- status` |
+| Run the desktop application | `cargo run --package optimizer-desktop` |
 | Test | `cargo test --workspace` |
 | Lint | `cargo clippy --workspace --all-targets --all-features -- -D warnings` |
 | Regenerate TypeScript | `cargo contracts` |
 | Audit dependencies | `cargo deny check` |
 | Portable package | `cargo build --release && bash scripts/package-portable.sh` |
-| Measure the program itself | `powershell -ExecutionPolicy Bypass -File scripts/measure.ps1` |
+| Measure the program itself | `powershell -ExecutionPolicy Bypass -File scripts/measure.ps1`, and `measure-desktop.ps1` |
+
+Installers need [Node.js](https://nodejs.org):
+
+```sh
+node scripts/third-party-licenses.mjs optimizer-desktop dist/THIRD-PARTY-LICENSES.txt
+cd apps/desktop
+npx @tauri-apps/cli@2.13.1 build --config tauri.package.json
+```
+
+The GNU toolchain cannot build the desktop application in a path with spaces, because of `windres`. Set `CARGO_TARGET_DIR` to a path without them.
 
 Lint the Linux code from Windows, without a linker:
 
 ```sh
 rustup target add x86_64-unknown-linux-gnu
-cargo clippy --workspace --all-targets --target x86_64-unknown-linux-gnu -- -D warnings
+cargo clippy --workspace --exclude optimizer-desktop --all-targets --target x86_64-unknown-linux-gnu -- -D warnings
 ```
 
 ## Data directory
@@ -42,6 +53,7 @@ Set `OPTIMIZER_DATA_DIR` to an absolute path to keep your own configuration out 
 
 - Unit tests are next to the code. Linux parsers use fixture directories.
 - `crates/monitoring/tests/live.rs` samples the machine that runs it.
+- `crates/engine` changes settings in memory. Its only real writes are a temporary registry key and temporary directories.
 - `apps/cli/tests/cli.rs` runs the real program with a temporary data directory.
 
 `unwrap` and `expect` are denied outside tests. Every `unsafe` block needs a `SAFETY` comment.
