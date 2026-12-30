@@ -2,7 +2,7 @@
 
 Um otimizador de sistema de código aberto para Windows e Linux, escrito em Rust. Ele mostra o que mede, explica o que altera e permite desfazer.
 
-[English](README.md) · [Versión en español](README.es.md)
+[English](README.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md)
 
 > **Desenvolvimento inicial.** A linha de comando e o aplicativo de desktop funcionam no Windows 11. Os instaladores e o Linux ainda não foram testados em máquinas reais. Consulte o [roteiro](ROADMAP.md).
 

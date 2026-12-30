@@ -1,14 +1,14 @@
 # Progreso
 
-Actualizado: 2026-12-29. Leer esto primero al retomar el proyecto.
+Actualizado: 2026-12-30. Leer esto primero al retomar el proyecto.
 
 ## Estado
 
 | Fase | Estado |
 | --- | --- |
 | 0. Planificación | Hecha |
-| 1. Fundaciones | Hecha. El CI está escrito, pero nunca se ha ejecutado en GitHub |
-| 2. Información y monitorización | Hecha en Windows 11; Linux sin ejecutar |
+| 1. Fundaciones | Hecha. El CI pasa en Windows y Linux |
+| 2. Información y monitorización | Hecha en Windows 11; en Linux solo las pruebas del CI |
 | 3. Motor de cambios | Hecha |
 | 4. Limpieza y mantenimiento | Hecha: temporales, volcados, cachés, inicio y lista de aplicaciones |
 | 5. Optimizaciones y perfiles | Hecha: 8 en Windows y 4 en Linux |
@@ -59,7 +59,7 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 
 - Aplicar optimizaciones sobre los ajustes reales. Las pruebas usan memoria, una clave
   temporal del registro y directorios temporales.
-- Linux en un equipo real, Windows 10 y la compilación con MSVC.
+- Linux en un equipo real, y Windows 10.
 - El flujo de publicación, nunca ejecutado en GitHub.
 
 ## Pendiente

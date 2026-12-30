@@ -2,7 +2,7 @@
 
 Optimizador de sistemas open source para Windows y Linux, escrito en Rust. Muestra lo que mide, explica lo que cambia y puede deshacerlo.
 
-[English version](README.md)
+[English](README.md) · [Português](README.pt-BR.md) · [简体中文](README.zh-CN.md)
 
 > **Desarrollo inicial.** La línea de comandos y la aplicación de escritorio funcionan en Windows 11. Los instaladores y Linux no se han probado en equipos reales. Consulta la [hoja de ruta](ROADMAP.md).
 

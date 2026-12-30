@@ -2,7 +2,7 @@
 
 一款使用 Rust 编写的开源系统优化工具，支持 Windows 和 Linux。它展示测量到的数据，解释所做的更改，并且可以撤销这些更改。
 
-[English](README.md) · [Versión en español](README.es.md) · [Português](README.pt-BR.md)
+[English](README.md) · [Español](README.es.md) · [Português](README.pt-BR.md)
 
 > **早期开发阶段。** 命令行工具和桌面应用可在 Windows 11 上运行。安装程序和 Linux 版本尚未在实体机器上测试。请查看[路线图](ROADMAP.md)。
 
