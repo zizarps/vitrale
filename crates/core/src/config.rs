@@ -87,6 +87,21 @@ impl Default for InterfaceConfig {
     }
 }
 
+/// Updates of the installed desktop application.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+#[serde(default, deny_unknown_fields)]
+pub struct UpdatesConfig {
+    /// Look for new versions and install them when the application closes.
+    pub automatic: bool,
+}
+
+impl Default for UpdatesConfig {
+    fn default() -> Self {
+        Self { automatic: true }
+    }
+}
+
 /// Logging settings.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
@@ -111,6 +126,8 @@ pub struct Config {
     pub monitoring: MonitoringConfig,
     /// Logging.
     pub logging: LoggingConfig,
+    /// Updates.
+    pub updates: UpdatesConfig,
 }
 
 impl Default for Config {
@@ -121,6 +138,7 @@ impl Default for Config {
             interface: InterfaceConfig::default(),
             monitoring: MonitoringConfig::default(),
             logging: LoggingConfig::default(),
+            updates: UpdatesConfig::default(),
         }
     }
 }
@@ -135,7 +153,7 @@ pub struct Setting {
 }
 
 /// Every setting that can be changed by name.
-pub const SETTINGS: [Setting; 6] = [
+pub const SETTINGS: [Setting; 7] = [
     Setting {
         name: "language",
         accepts: "auto | en | es | pt-BR",
@@ -158,6 +176,10 @@ pub const SETTINGS: [Setting; 6] = [
     },
     Setting {
         name: "interface.transparency",
+        accepts: "true | false",
+    },
+    Setting {
+        name: "updates.automatic",
         accepts: "true | false",
     },
 ];
@@ -227,6 +249,7 @@ impl Config {
             "interface.transparency" => {
                 updated.interface.transparency = parse(setting, value)?;
             }
+            "updates.automatic" => updated.updates.automatic = parse(setting, value)?,
             "logging.file" => updated.logging.file = parse_name(setting, value)?,
             _ => return Err(CoreError::UnknownSetting(name.to_owned())),
         }
@@ -314,6 +337,7 @@ mod tests {
         config
             .set("interface.transparency", "false")
             .expect("transparency");
+        config.set("updates.automatic", "false").expect("updates");
         config.save(&path).expect("save");
         assert_eq!(Config::load(&path).expect("load"), config);
     }

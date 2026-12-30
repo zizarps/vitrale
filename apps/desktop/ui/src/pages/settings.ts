@@ -70,6 +70,7 @@ export function settings(changed: (config: Config, name: string) => void): Page 
           ),
         ),
         flag("monitoring.nvidia_sensors", config.monitoring.nvidia_sensors),
+        flag("updates.automatic", config.updates.automatic),
         row(
           "logging.file",
           choice("logging.file", config.logging.file, [

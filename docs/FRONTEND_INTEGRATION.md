@@ -118,6 +118,8 @@ Call them with `invoke`. A failure rejects with an `ErrorReport`.
 | `games_watch_start`, `games_watch_stop` | | |
 | `get_config` | | `Config` |
 | `set_setting` | `name`, `value` | `Config` |
+| `update_ready` | | Version, or `null` |
+| `update_restart` | | |
 | `translations` | | `Record<string, string>` |
 | `monitor_start`, `monitor_pause`, `monitor_resume` | | |
 
@@ -128,6 +130,7 @@ Call them with `invoke`. A failure rejects with an `ErrorReport`.
 | `snapshot` | `Snapshot` |
 | `game` | `GameEvent` |
 | `game_watch_failed` | `ErrorReport` |
+| `update_ready` | Version |
 
 Call `monitor_start` again after changing the monitoring settings, and pause it while the window is hidden. Closing the application stops the game watcher and restores the values.
 

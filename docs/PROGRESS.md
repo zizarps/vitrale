@@ -44,6 +44,9 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 - **"Contenido sugerido" de Windows descartado**: no hay documentación de Microsoft.
 - **Sesión de juego**: vigila el proceso en vez de lanzar el juego, para no aceptar rutas
   ni comandos.
+- **Actualizaciones**: solo llegan las versiones publicadas en GitHub, nunca cada push. Se
+  descargan en segundo plano y se instalan al cerrar la ventana, para no interrumpir. Con
+  dos ventanas abiertas espera, porque el instalador cerraría la otra sin restaurar juegos.
 - **Licencias de Tauri**: algunas dependencias son MPL-2.0. Se usan sin modificar y cada
   paquete incluye los avisos de terceros.
 
@@ -56,6 +59,10 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 - Interfaz recorrida en la aplicación real: estados de los botones, foco, idiomas, modo sin transparencia y ventana mínima.
 - El vidrio no se redibuja mientras solo cambian los datos.
 - Memoria con la interfaz: 116 MiB. No cumple el objetivo de 100 MB.
+- Instalador: instalar, actualizar encima, desinstalar y volver a instalar.
+- Actualización de una versión de prueba a otra desde un servidor local: al cerrar, con el
+  botón, con el ajuste desactivado y con dos ventanas. Rechaza un archivo alterado y una
+  versión distinta de la firmada.
 - Lecturas contrastadas con WMI y `nvidia-smi`.
 - Consumo propio: [BENCHMARKS.md](BENCHMARKS.md).
 
@@ -64,7 +71,10 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 - Aplicar optimizaciones sobre los ajustes reales. Las pruebas usan memoria, una clave
   temporal del registro y directorios temporales.
 - Linux en un equipo real, y Windows 10.
-- El flujo de publicación, nunca ejecutado en GitHub.
+- El flujo de publicación, nunca ejecutado en GitHub, y la actualización desde GitHub.
+- La actualización del AppImage en Linux.
+- Una vez, con dos ventanas, la actualización quedó para la siguiente apertura. No se repitió
+  en siete intentos.
 
 ## Pendiente
 

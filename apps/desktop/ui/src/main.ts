@@ -1,5 +1,5 @@
-import { appWindow, call } from "./api";
-import { h, icon } from "./dom";
+import { appWindow, call, listen } from "./api";
+import { button, card, h, icon, run, status } from "./dom";
 import { clean } from "./pages/clean";
 import { games } from "./pages/games";
 import { history } from "./pages/history";
@@ -59,6 +59,26 @@ function titleBar(): HTMLElement {
   );
 }
 
+/** Offers the new version above the overview, if it is ready. */
+async function offerUpdate(): Promise<void> {
+  const version = await call("update_ready");
+  const main = document.querySelector("main");
+  const shown = app.querySelector('[data-page="overview"][aria-current]');
+  document.querySelector("#update")?.remove();
+  if (!version || !main || !shown) return;
+  const message = status();
+  const notice = card(t("ui.update.ready", { version }), t("ui.update.hint"));
+  notice.id = "update";
+  const restart = button(t("ui.update.restart"), () =>
+    run(notice, message, async () => {
+      await call("update_restart");
+    }),
+  );
+  notice.append(h("div", { class: "actions" }, restart, message));
+  main.prepend(notice);
+  surface.observe();
+}
+
 function open(name: string, main: HTMLElement, bar: HTMLElement): void {
   const found = PAGES.find(([id]) => id === name);
   if (!found) return;
@@ -72,6 +92,7 @@ function open(name: string, main: HTMLElement, bar: HTMLElement): void {
   }
   leave = found[2](main);
   surface.observe();
+  if (name === "overview") void offerUpdate();
 }
 
 /** Builds everything again, for example in another language. */
@@ -107,6 +128,7 @@ function build(page: string): void {
 try {
   const [config] = await Promise.all([call("get_config"), loadTexts()]);
   surface.setTransparency(config.interface.transparency);
+  await listen("update_ready", () => void offerUpdate());
   build("overview");
 } catch (error) {
   app.textContent = errorText(error);

@@ -3,6 +3,7 @@ import type { InterfaceConfig } from "./InterfaceConfig";
 import type { Language } from "./Language";
 import type { LoggingConfig } from "./LoggingConfig";
 import type { MonitoringConfig } from "./MonitoringConfig";
+import type { UpdatesConfig } from "./UpdatesConfig";
 
 /**
  * User configuration, stored as TOML.
@@ -27,4 +28,8 @@ monitoring: MonitoringConfig,
 /**
  * Logging.
  */
-logging: LoggingConfig, };
+logging: LoggingConfig, 
+/**
+ * Updates.
+ */
+updates: UpdatesConfig, };

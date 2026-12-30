@@ -49,6 +49,18 @@ rustup target add x86_64-unknown-linux-gnu
 cargo clippy --workspace --exclude vitrale-desktop --all-targets --target x86_64-unknown-linux-gnu -- -D warnings
 ```
 
+## Releases
+
+Installed copies only see published releases. A push to `main` does not reach them.
+
+1. Set the new version in `[workspace.package]` of `Cargo.toml`, run `cargo check` to update `Cargo.lock`, and move the changes in `CHANGELOG.md` to that version.
+2. Commit, then push a tag with the same version: `git tag v0.2.0 && git push origin v0.2.0`.
+3. The release workflow leaves the packages and `latest.json` in a draft. Test the installer and publish it.
+
+Windows installations and AppImages look for updates when they open and every six hours. The other packages do not update themselves.
+
+Updates are signed with the secret `TAURI_SIGNING_PRIVATE_KEY`, and the public key is in `apps/desktop/tauri.conf.json`. Keep a copy of the private key: without it, installed copies cannot be updated again.
+
 ## Data directory
 
 Set `VITRALE_DATA_DIR` to an absolute path to keep your own configuration out of your tests. Otherwise the order is `portable.marker` next to the program, and then `%LOCALAPPDATA%\Vitrale` or `$XDG_CONFIG_HOME/vitrale`.

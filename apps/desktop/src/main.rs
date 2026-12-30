@@ -5,6 +5,8 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod updates;
+
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Receiver;
@@ -13,13 +15,15 @@ use std::thread;
 use std::time::Duration;
 
 use serde::Serialize;
-use tauri::{AppHandle, Emitter, State};
+use tauri::{AppHandle, Emitter, Manager, RunEvent, State, WindowEvent};
 use tracing::level_filters::LevelFilter;
 use vitrale_core::{Catalog, Config, CoreError, Engine, Monitor, init_logging};
 use vitrale_shared::{
     Capability, ChangeRecord, CleanupReport, ErrorReport, Finding, GameProfile, InstalledApp,
     Optimization, ProcessInfo, Profile, StartupEntry, SystemInfo,
 };
+
+use updates::Updates;
 
 /// Time observed to compute rates.
 const WINDOW: Duration = Duration::from_secs(1);
@@ -160,10 +164,29 @@ fn get_config(app: State<'_, App>) -> Config {
 }
 
 #[tauri::command(async)]
-fn set_setting(app: State<'_, App>, name: String, value: String) -> Result<Config> {
+fn set_setting(
+    app: State<'_, App>,
+    updates: State<'_, Updates>,
+    name: String,
+    value: String,
+) -> Result<Config> {
     let mut engine = lock(&app.engine);
     engine.set_setting(&name, &value).map_err(report)?;
+    if name == "updates.automatic" {
+        updates.check_now();
+    }
     Ok(engine.config().clone())
+}
+
+/// Version that will be installed on closing, if there is a new one.
+#[tauri::command(async)]
+fn update_ready(updates: State<'_, Updates>, handle: AppHandle) -> Option<String> {
+    updates.version().filter(|_| updates_enabled(&handle))
+}
+
+#[tauri::command(async)]
+fn update_restart(updates: State<'_, Updates>, handle: AppHandle) {
+    updates.restart(&handle);
 }
 
 /// Every text in the chosen language, by key.
@@ -255,10 +278,20 @@ fn monitor_resume(app: State<'_, App>) {
     }
 }
 
+fn updates_enabled(handle: &AppHandle) -> bool {
+    lock(&handle.state::<App>().engine)
+        .config()
+        .updates
+        .automatic
+}
+
 fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     let engine = Engine::open()?;
     init_logging(&engine, LevelFilter::ERROR)?;
+    let (updates, wake) = Updates::new();
     let app = tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(updates)
         .manage(App {
             engine: Mutex::new(engine),
             monitor: Mutex::new(None),
@@ -281,6 +314,8 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             installed_apps,
             get_config,
             set_setting,
+            update_ready,
+            update_restart,
             translations,
             games,
             set_game,
@@ -292,14 +327,20 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             monitor_resume,
         ])
         .build(tauri::generate_context!())?;
-    app.run(|handle, event| {
-        if matches!(event, tauri::RunEvent::Exit) {
-            use tauri::Manager;
+    updates::watch(app.handle().clone(), wake, updates_enabled);
+    app.run(|handle, event| match event {
+        RunEvent::WindowEvent {
+            event: WindowEvent::CloseRequested { .. },
+            ..
+        } => handle.state::<Updates>().closing(),
+        RunEvent::Exit => {
             // The process ends without dropping the state.
             let app = handle.state::<App>();
             drop(lock(&app.games).take());
             drop(lock(&app.monitor).take());
+            handle.state::<Updates>().install(updates_enabled(handle));
         }
+        _ => {}
     });
     Ok(())
 }

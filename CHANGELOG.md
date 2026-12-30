@@ -14,6 +14,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Diagnostics based on measurements.
 - Findings for a monitor below its refresh rate, a monitor connected to the motherboard, and memory below its speed.
 - Desktop application with glass drawn by its own shader, and a mode without transparency.
+- Automatic updates of the Windows installer and the AppImage, signed and installed on closing. They can be turned off.
 - Capability report based on real readings.
 - Command line interface with text and JSON output.
 - English, Spanish and Brazilian Portuguese translations.

@@ -31,6 +31,8 @@ interface Commands {
   games_watch_stop: [undefined, null];
   get_config: [undefined, Config];
   set_setting: [{ name: string; value: string }, Config];
+  update_ready: [undefined, string | null];
+  update_restart: [undefined, null];
   translations: [undefined, Record<string, string>];
   monitor_start: [undefined, null];
   monitor_pause: [undefined, null];
@@ -41,6 +43,7 @@ interface Events {
   snapshot: Snapshot;
   game: GameEvent;
   game_watch_failed: ErrorReport;
+  update_ready: string;
 }
 
 interface AppWindow {

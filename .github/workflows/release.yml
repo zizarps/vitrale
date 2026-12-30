@@ -1,7 +1,7 @@
 name: Release
 
 # Builds the packages of a version and leaves them in a draft release.
-# Publishing it is a manual decision.
+# Publishing it is a manual decision, and offers it to installed applications.
 on:
   push:
     tags: ["v*"]
@@ -40,14 +40,17 @@ jobs:
       - run: node scripts/third-party-licenses.mjs vitrale-desktop dist/THIRD-PARTY-LICENSES.txt
       - name: Build the installers
         working-directory: apps/desktop
-        run: npx --yes @tauri-apps/cli@2.13.1 build --ci --config tauri.package.json
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: npx --yes @tauri-apps/cli@2.13.1 build --ci --config tauri.package.json --config tauri.release.json
       - name: Collect the installers and their checksums
         shell: bash
         run: |
-          find target/release/bundle -type f \( -name '*-setup.exe' -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' \) -exec cp {} dist/ \;
+          find target/release/bundle -type f \( -name '*-setup.exe' -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*-setup.exe.sig' -o -name '*.AppImage.sig' \) -exec cp {} dist/ \;
           cd dist
           for file in *; do
-            case "$file" in *.sha256) ;; *) sha256sum "$file" > "$file.sha256" ;; esac
+            case "$file" in *.sha256 | *.sig) ;; *) sha256sum "$file" > "$file.sha256" ;; esac
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -63,10 +66,15 @@ jobs:
       actions: read
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Create the draft
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           gh run download "$GITHUB_RUN_ID" --dir packages
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes packages/*/*
+          node scripts/update-manifest.mjs "${GITHUB_REF_NAME#v}" packages packages/latest.json
+          rm packages/*/*.sig
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes packages/*/* packages/latest.json

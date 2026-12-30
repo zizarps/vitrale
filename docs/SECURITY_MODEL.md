@@ -11,14 +11,16 @@
 | Bad values | Ranges are checked both on `config set` and on load. Unknown settings are errors |
 | Planted DLL next to the portable program | `nvml.dll` is loaded from its absolute System32 path |
 | Terminal escape sequences in process names | Control characters are replaced |
-| Data leaving the machine | There is no network code and no telemetry |
+| Data leaving the machine | No telemetry. The only connection is the installed desktop application asking GitHub for new versions, which can be turned off. GitHub sees the IP address, as with any visit |
+| Tampered update | Each update is signed. The application contains the public key, checks the signature before running anything, and requires the signature to name the announced version |
 | Dependencies | `cargo deny` checks advisories, licenses and sources in CI. Actions are pinned by commit |
 
 The log is off by default. When enabled, it stays on the machine and is limited to two files of about 2 MiB, checked at start-up.
 
 ## Known limits
 
-- Programs are not signed. The checksums detect damage, not a compromised build.
+- Programs have no Windows certificate. The checksums detect damage, not a compromised build.
+- Whoever obtains the private key of the updates and can publish a release controls every installed copy. The key is only in the secrets of the repository and in the copy of its owner.
 - A portable folder that others can write to is not protected: they could replace the program itself.
 
 ## Changes to the system

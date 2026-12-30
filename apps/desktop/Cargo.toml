@@ -22,5 +22,8 @@ tauri-build = "2.8.1"
 vitrale-core = { version = "0.1.0", path = "../../crates/core" }
 vitrale-shared = { version = "0.1.0", path = "../../crates/shared" }
 serde = { version = "1.0.230", features = ["derive"] }
+# Used by the code that Tauri generates for the configuration of its plugins.
+serde_json = "1.0.157"
 tauri = { version = "2.13.1", default-features = false, features = ["wry", "compression", "common-controls-v6", "x11"] }
+tauri-plugin-updater = { version = "2.14.1", default-features = false, features = ["rustls-tls", "system-proxy"] }
 tracing = "0.1.45"
