@@ -35,9 +35,9 @@ jobs:
         working-directory: apps/desktop
         run: npm ci --ignore-scripts && npm run build
       - run: cargo test --workspace --locked
-      - run: cargo build --release --package optimizer-cli --locked
+      - run: cargo build --release --package vitrale-cli --locked
       - run: bash scripts/package-portable.sh
-      - run: node scripts/third-party-licenses.mjs optimizer-desktop dist/THIRD-PARTY-LICENSES.txt
+      - run: node scripts/third-party-licenses.mjs vitrale-desktop dist/THIRD-PARTY-LICENSES.txt
       - name: Build the installers
         working-directory: apps/desktop
         run: npx --yes @tauri-apps/cli@2.13.1 build --ci --config tauri.package.json

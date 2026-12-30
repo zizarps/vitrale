@@ -10,8 +10,8 @@ use tracing_subscriber::util::SubscriberInitExt;
 
 use crate::{CoreError, Engine, FileLogLevel};
 
-const FILE_NAME: &str = "optimizer.log";
-const PREVIOUS_NAME: &str = "optimizer.previous.log";
+const FILE_NAME: &str = "vitrale.log";
+const PREVIOUS_NAME: &str = "vitrale.previous.log";
 const MAX_BYTES: u64 = 2 * 1024 * 1024;
 
 /// Starts structured logging: `console` goes to standard error and the

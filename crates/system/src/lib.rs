@@ -6,11 +6,11 @@ pub mod linux;
 #[cfg(windows)]
 mod windows;
 
-use optimizer_shared::{
+use sysinfo::{CpuRefreshKind, DiskKind, DiskRefreshKind, Disks, MemoryRefreshKind, System};
+use vitrale_shared::{
     CpuInfo, GpuInfo, InstalledApp, MemoryInfo, OsFamily, OsInfo, PowerStatus, Reading,
     StorageKind, SystemInfo, UnavailableReason, VolumeInfo,
 };
-use sysinfo::{CpuRefreshKind, DiskKind, DiskRefreshKind, Disks, MemoryRefreshKind, System};
 
 /// Failure to read basic system information.
 pub type SystemError = sysinfo::Error;
@@ -103,7 +103,7 @@ pub fn power_status() -> PowerStatus {
         #[cfg(not(windows))]
         let status = None;
         status.unwrap_or(PowerStatus {
-            source: optimizer_shared::PowerSource::Unknown,
+            source: vitrale_shared::PowerSource::Unknown,
             battery: None,
         })
     }

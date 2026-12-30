@@ -1,7 +1,7 @@
 use std::io;
 use std::path::PathBuf;
 
-use optimizer_shared::StartupEntry;
+use vitrale_shared::StartupEntry;
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_SUCCESS, HLOCAL, LocalFree};
 use windows::Win32::System::Com::CoTaskMemFree;
 use windows::Win32::System::Power::{
@@ -228,7 +228,7 @@ mod tests {
 
     #[test]
     fn registry_values_survive_a_round_trip() {
-        let key = TestKey(format!(r"Software\OptimizerTest-{}", std::process::id()));
+        let key = TestKey(format!(r"Software\VitraleTest-{}", std::process::id()));
         let target = Target::Registry {
             key: key.0.clone(),
             name: "value".to_owned(),

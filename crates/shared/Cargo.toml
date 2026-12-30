@@ -1,5 +1,5 @@
 [package]
-name = "optimizer-shared"
+name = "vitrale-shared"
 description = "Typed contract shared by the core, the CLI and any frontend"
 version.workspace = true
 edition.workspace = true

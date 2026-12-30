@@ -14,7 +14,7 @@
   "category.performance": "Rendimiento",
   "category.privacy": "Privacidad",
   "changes.already": "{item}: no hay nada que cambiar.",
-  "changes.applied": "{item}: aplicado. Para deshacerlo: optimizer restore {record}",
+  "changes.applied": "{item}: aplicado. Para deshacerlo: vitrale restore {record}",
   "changes.missing_value": "(sin definir)",
   "changes.none": "No hay cambios registrados.",
   "changes.preview": "Esto es una vista previa. Añade --yes para continuar.",

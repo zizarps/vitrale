@@ -3,8 +3,8 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use optimizer_shared::{ChangeRecord, Optimization, OptimizationState, RecordStatus, ValueChange};
 use serde::{Deserialize, Serialize};
+use vitrale_shared::{ChangeRecord, Optimization, OptimizationState, RecordStatus, ValueChange};
 
 use crate::catalog::{Definition, Platform, definitions};
 use crate::storage::write_atomic;

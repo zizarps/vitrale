@@ -1,4 +1,4 @@
-//! Command line interface. It only presents what `optimizer-core` provides.
+//! Command line interface. It only presents what `vitrale-core` provides.
 
 mod changes;
 mod output;
@@ -10,8 +10,8 @@ use std::sync::mpsc;
 use std::time::Duration;
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
-use optimizer_core::{Catalog, CoreError, Engine, Locale, ProcessSort, build_tree, init_logging};
 use tracing::level_filters::LevelFilter;
+use vitrale_core::{Catalog, CoreError, Engine, Locale, ProcessSort, build_tree, init_logging};
 
 use crate::output::Output;
 
@@ -19,7 +19,7 @@ use crate::output::Output;
 const FAILURE: u8 = 1;
 
 #[derive(Parser)]
-#[command(name = "optimizer", version, about, arg_required_else_help = true)]
+#[command(name = "vitrale", version, about, arg_required_else_help = true)]
 struct Cli {
     /// Print JSON instead of text
     #[arg(long, global = true)]
@@ -172,7 +172,7 @@ fn main() -> ExitCode {
     let cli = Cli::parse();
     match run(&cli) {
         Ok(()) => ExitCode::SUCCESS,
-        // The reader closed the pipe, for example `optimizer processes | head`.
+        // The reader closed the pipe, for example `vitrale processes | head`.
         Err(Failure::Output(error)) if error.kind() == io::ErrorKind::BrokenPipe => {
             ExitCode::SUCCESS
         }
@@ -291,7 +291,7 @@ fn processes(engine: &Engine, arguments: &ProcessArgs, out: &mut Output) -> Resu
             process.name.to_lowercase().contains(&filter) || process.pid.to_string() == filter
         });
     }
-    optimizer_core::sort_processes(&mut list, arguments.sort.into());
+    vitrale_core::sort_processes(&mut list, arguments.sort.into());
     if arguments.tree {
         let tree = build_tree(list);
         out.show(&tree, |text| views::process_tree(text, &tree))?;

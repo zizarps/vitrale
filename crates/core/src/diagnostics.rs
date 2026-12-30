@@ -1,4 +1,4 @@
-use optimizer_shared::{
+use vitrale_shared::{
     Finding, LocalizedText, PowerSource, Reading, Severity, Snapshot, SystemInfo,
 };
 
@@ -71,9 +71,8 @@ pub(crate) fn diagnose(info: &SystemInfo, sample: &Snapshot) -> Vec<Finding> {
             .top_processes
             .iter()
             .max_by(|a, b| {
-                let usage = |p: &optimizer_shared::ProcessInfo| {
-                    p.cpu_percent.value().copied().unwrap_or(0.0)
-                };
+                let usage =
+                    |p: &vitrale_shared::ProcessInfo| p.cpu_percent.value().copied().unwrap_or(0.0);
                 usage(a).total_cmp(&usage(b))
             })
             .map_or("—", |process| process.name.as_str());
@@ -112,14 +111,14 @@ pub(crate) fn diagnose(info: &SystemInfo, sample: &Snapshot) -> Vec<Finding> {
 
 #[cfg(test)]
 mod tests {
-    use optimizer_monitoring::{Sampler, SamplerOptions};
-    use optimizer_shared::{Battery, StorageKind, UnavailableReason, VolumeInfo};
+    use vitrale_monitoring::{Sampler, SamplerOptions};
+    use vitrale_shared::{Battery, StorageKind, UnavailableReason, VolumeInfo};
 
     use super::*;
 
     /// The real machine, changed to have nothing to report.
     fn healthy() -> (SystemInfo, Snapshot) {
-        let mut info = optimizer_system::system_info().expect("system");
+        let mut info = vitrale_system::system_info().expect("system");
         info.volumes.clear();
         info.power.source = PowerSource::Ac;
         info.power.battery = None;

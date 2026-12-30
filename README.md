@@ -1,12 +1,10 @@
-# Optimizer
+# Vitrale
 
 An open source system optimizer for Windows and Linux, written in Rust. It shows what it measures, explains what it changes, and can undo it.
 
 [Versión en español](README.es.md)
 
 > **Early development.** The command line and the desktop application work on Windows 11. The installers and Linux are untested on real machines. See the [roadmap](ROADMAP.md).
-
-"Optimizer" is a working name.
 
 ## What works today
 
@@ -27,34 +25,34 @@ A reading that is not available is shown with its reason, never as zero.
 ## Use
 
 ```sh
-optimizer info
-optimizer status
-optimizer monitor --interval 2000
-optimizer processes --sort memory --limit 10
-optimizer processes --tree
-optimizer capabilities
-optimizer diagnose
-optimizer config show
-optimizer config set language es
+vitrale info
+vitrale status
+vitrale monitor --interval 2000
+vitrale processes --sort memory --limit 10
+vitrale processes --tree
+vitrale capabilities
+vitrale diagnose
+vitrale config show
+vitrale config set language es
 ```
 
 Commands that change something show a preview until you add `--yes`:
 
 ```sh
-optimizer optimizations
-optimizer apply --profile privacy
-optimizer apply --profile privacy --yes
-optimizer history
-optimizer restore --all
-optimizer clean
-optimizer startup list
-optimizer games add game.exe
-optimizer games watch
+vitrale optimizations
+vitrale apply --profile privacy
+vitrale apply --profile privacy --yes
+vitrale history
+vitrale restore --all
+vitrale clean
+vitrale startup list
+vitrale games add game.exe
+vitrale games watch
 ```
 
 Cleaning is the only action that cannot be undone. Starting or stopping a startup program, restoring and editing games take effect at once.
 
-Add `--json` to any command. `optimizer help` lists every option.
+Add `--json` to any command. `vitrale help` lists every option.
 
 For **portable mode**, create an empty file called `portable.marker` next to the program. Data then goes to a `data` folder beside it.
 
@@ -66,7 +64,7 @@ You need [Rust](https://rustup.rs) 1.95 or later.
 cargo build --release
 ```
 
-The program is `target/release/optimizer`. [Development guide](docs/DEVELOPMENT.md) covers Windows without Visual Studio.
+The program is `target/release/vitrale`. [Development guide](docs/DEVELOPMENT.md) covers Windows without Visual Studio.
 
 ## What it will never do
 

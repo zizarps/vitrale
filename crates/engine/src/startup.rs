@@ -1,6 +1,6 @@
 //! Programs that start with the session.
 
-use optimizer_shared::{ChangeRecord, StartupEntry};
+use vitrale_shared::{ChangeRecord, StartupEntry};
 
 use crate::store::{Target, Value};
 use crate::{Changes, EngineError};
@@ -106,7 +106,7 @@ fn subject(id: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use optimizer_shared::RecordStatus;
+    use vitrale_shared::RecordStatus;
 
     use super::*;
     use crate::catalog::Platform;

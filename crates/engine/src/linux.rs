@@ -3,7 +3,7 @@ use std::io;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
-use optimizer_shared::StartupEntry;
+use vitrale_shared::StartupEntry;
 
 use crate::startup::is_file_name;
 use crate::storage::write_atomic;

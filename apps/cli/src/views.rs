@@ -1,5 +1,5 @@
-use optimizer_core::{Config, DataPaths, GameEvent, InstallMode, SETTINGS};
-use optimizer_shared::{
+use vitrale_core::{Config, DataPaths, GameEvent, InstallMode, SETTINGS};
+use vitrale_shared::{
     Capability, ChangeRecord, CleanupReport, Finding, GameProfile, GpuKind, InstalledApp,
     LocalizedText, Optimization, PowerSource, PowerStatus, ProcessInfo, ProcessNode, Reading,
     RecordStatus, SensorSample, Snapshot, StartupEntry, SystemInfo, ValueChange,

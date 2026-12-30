@@ -2,10 +2,10 @@ use std::collections::HashSet;
 use std::io;
 use std::path::Path;
 
-use optimizer_engine::Changes;
-use optimizer_engine::storage::write_atomic;
-use optimizer_shared::{ChangeRecord, GameProfile};
 use serde::{Deserialize, Serialize};
+use vitrale_engine::Changes;
+use vitrale_engine::storage::write_atomic;
+use vitrale_shared::{ChangeRecord, GameProfile};
 
 use crate::CoreError;
 
@@ -169,9 +169,9 @@ mod tests {
     use std::collections::HashMap;
     use std::sync::{Arc, Mutex};
 
-    use optimizer_engine::catalog::Platform;
-    use optimizer_engine::{Store, Target, Value};
-    use optimizer_shared::RecordStatus;
+    use vitrale_engine::catalog::Platform;
+    use vitrale_engine::{Store, Target, Value};
+    use vitrale_shared::RecordStatus;
 
     use super::*;
 

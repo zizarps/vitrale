@@ -14,7 +14,7 @@
   "category.performance": "Performance",
   "category.privacy": "Privacy",
   "changes.already": "{item}: nothing to change.",
-  "changes.applied": "{item}: applied. Undo with: optimizer restore {record}",
+  "changes.applied": "{item}: applied. Undo with: vitrale restore {record}",
   "changes.missing_value": "(not set)",
   "changes.none": "No changes recorded.",
   "changes.preview": "This is a preview. Add --yes to continue.",

@@ -1,12 +1,10 @@
-# Optimizer
+# Vitrale
 
 Optimizador de sistemas open source para Windows y Linux, escrito en Rust. Muestra lo que mide, explica lo que cambia y puede deshacerlo.
 
 [English version](README.md)
 
 > **Desarrollo inicial.** La línea de comandos y la aplicación de escritorio funcionan en Windows 11. Los instaladores y Linux no se han probado en equipos reales. Consulta la [hoja de ruta](ROADMAP.md).
-
-"Optimizer" es un nombre provisional.
 
 ## Qué funciona hoy
 
@@ -27,34 +25,34 @@ Una lectura no disponible se muestra con su motivo, nunca como un cero.
 ## Uso
 
 ```sh
-optimizer info
-optimizer status
-optimizer monitor --interval 2000
-optimizer processes --sort memory --limit 10
-optimizer processes --tree
-optimizer capabilities
-optimizer diagnose
-optimizer config show
-optimizer config set language es
+vitrale info
+vitrale status
+vitrale monitor --interval 2000
+vitrale processes --sort memory --limit 10
+vitrale processes --tree
+vitrale capabilities
+vitrale diagnose
+vitrale config show
+vitrale config set language es
 ```
 
 Los comandos que cambian algo muestran una vista previa hasta que añades `--yes`:
 
 ```sh
-optimizer optimizations
-optimizer apply --profile privacy
-optimizer apply --profile privacy --yes
-optimizer history
-optimizer restore --all
-optimizer clean
-optimizer startup list
-optimizer games add juego.exe
-optimizer games watch
+vitrale optimizations
+vitrale apply --profile privacy
+vitrale apply --profile privacy --yes
+vitrale history
+vitrale restore --all
+vitrale clean
+vitrale startup list
+vitrale games add juego.exe
+vitrale games watch
 ```
 
 La limpieza es la única acción que no se puede deshacer. Activar o desactivar un programa de inicio, restaurar y editar juegos tienen efecto inmediato.
 
-Añade `--json` a cualquier comando. `optimizer help` muestra todas las opciones.
+Añade `--json` a cualquier comando. `vitrale help` muestra todas las opciones.
 
 Para el **modo portable**, crea un archivo vacío llamado `portable.marker` junto al programa. Los datos se guardarán en una carpeta `data` a su lado.
 
@@ -66,7 +64,7 @@ Necesitas [Rust](https://rustup.rs) 1.95 o posterior.
 cargo build --release
 ```
 
-El programa queda en `target/release/optimizer`. La [guía de desarrollo](docs/DEVELOPMENT.md) explica cómo compilar en Windows sin Visual Studio.
+El programa queda en `target/release/vitrale`. La [guía de desarrollo](docs/DEVELOPMENT.md) explica cómo compilar en Windows sin Visual Studio.
 
 ## Lo que nunca hará
 

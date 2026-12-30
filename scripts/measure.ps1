@@ -6,13 +6,13 @@ Reports start-up time, and the processor time and memory of `monitor`.
 Processor use is given as a share of the whole machine, like Task Manager.
 #>
 param(
-    [string] $Binary = (Join-Path $PSScriptRoot '..\target\release\optimizer.exe'),
+    [string] $Binary = (Join-Path $PSScriptRoot '..\target\release\vitrale.exe'),
     [int] $Seconds = 20
 )
 $ErrorActionPreference = 'Stop'
 $Binary = (Resolve-Path $Binary).Path
 $cores = [Environment]::ProcessorCount
-$env:OPTIMIZER_DATA_DIR = Join-Path ([IO.Path]::GetTempPath()) "optimizer-measure-$PID"
+$env:VITRALE_DATA_DIR = Join-Path ([IO.Path]::GetTempPath()) "vitrale-measure-$PID"
 
 function Measure-Start([string[]] $Arguments, [int] $Runs) {
     $times = 1..$Runs | ForEach-Object {
@@ -52,4 +52,4 @@ Measure-Start @('config', 'show') 15
 Measure-Start @('info') 10
 Measure-Monitor 1000
 Measure-Monitor 5000
-if (Test-Path $env:OPTIMIZER_DATA_DIR) { throw 'read-only commands wrote to the data directory' }
+if (Test-Path $env:VITRALE_DATA_DIR) { throw 'read-only commands wrote to the data directory' }

@@ -1,7 +1,7 @@
 use nvml_wrapper::Nvml;
 use nvml_wrapper::enum_wrappers::device::{TemperatureSensor, TemperatureThreshold};
 use nvml_wrapper::error::NvmlError;
-use optimizer_shared::{Reading, SensorSample, SensorSource, UnavailableReason};
+use vitrale_shared::{Reading, SensorSample, SensorSource, UnavailableReason};
 
 /// NVIDIA sensors. Only created on request: polling NVML can keep the
 /// discrete GPU of a hybrid laptop awake and drain its battery.

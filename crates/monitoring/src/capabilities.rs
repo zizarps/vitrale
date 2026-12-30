@@ -1,4 +1,4 @@
-use optimizer_shared::{Capability, CapabilityId, Reading, Snapshot, UnavailableReason};
+use vitrale_shared::{Capability, CapabilityId, Reading, Snapshot, UnavailableReason};
 
 /// Derives what this machine can measure from a real sample.
 ///

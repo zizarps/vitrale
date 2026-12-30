@@ -1,5 +1,5 @@
 [package]
-name = "optimizer-system"
+name = "vitrale-system"
 description = "Operating system and hardware detection"
 version.workspace = true
 edition.workspace = true
@@ -11,7 +11,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-optimizer-shared = { version = "0.1.0", path = "../shared" }
+vitrale-shared = { version = "0.1.0", path = "../shared" }
 sysinfo = { version = "0.40.5", default-features = false, features = ["system", "disk"] }
 
 [target."cfg(windows)".dependencies]

@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
 # Packs an already built release binary as a portable archive with its checksum.
-# Usage: cargo build --release -p optimizer-cli && scripts/package-portable.sh
+# Usage: cargo build --release -p vitrale-cli && scripts/package-portable.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 version=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml)
 target=$(rustc -vV | sed -n 's/^host: //p')
-name="optimizer-$version-$target-portable"
+name="vitrale-$version-$target-portable"
 case "$target" in
-  *windows*) binary=optimizer.exe archive="$name.zip" ;;
-  *) binary=optimizer archive="$name.tar.gz" ;;
+  *windows*) binary=vitrale.exe archive="$name.zip" ;;
+  *) binary=vitrale archive="$name.tar.gz" ;;
 esac
 
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir "$stage/$name"
 cp "target/release/$binary" LICENSE README.md README.es.md "$stage/$name/"
-node scripts/third-party-licenses.mjs optimizer-cli "$stage/$name/THIRD-PARTY-LICENSES.txt"
+node scripts/third-party-licenses.mjs vitrale-cli "$stage/$name/THIRD-PARTY-LICENSES.txt"
 # Its presence makes the program keep its data in ./data.
 : > "$stage/$name/portable.marker"
 

@@ -12,11 +12,11 @@ use std::process::{Command, Output};
 use serde_json::Value;
 
 fn run(data: &Path, arguments: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_optimizer"))
+    Command::new(env!("CARGO_BIN_EXE_vitrale"))
         .args(arguments)
-        .env("OPTIMIZER_DATA_DIR", data)
+        .env("VITRALE_DATA_DIR", data)
         .output()
-        .expect("run optimizer")
+        .expect("run vitrale")
 }
 
 fn json(output: &Output) -> Value {
@@ -69,7 +69,7 @@ fn processes_can_be_filtered_and_nested() {
             "--window",
             "200",
             "--filter",
-            "optimizer",
+            "vitrale",
             "--json",
         ],
     ));
@@ -142,7 +142,7 @@ fn log_file_is_written_only_when_enabled() {
     assert!(!home.path().join("logs").exists());
     run(home.path(), &["config", "set", "logging.file", "debug"]);
     run(home.path(), &["config", "show"]);
-    assert!(home.path().join("logs").join("optimizer.log").exists());
+    assert!(home.path().join("logs").join("vitrale.log").exists());
 }
 
 #[test]

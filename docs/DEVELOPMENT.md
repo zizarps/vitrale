@@ -21,8 +21,8 @@ Open a new terminal afterwards. WinLibs provides `dlltool` and the assembler it 
 | --- | --- |
 | Run | `cargo run -- status` |
 | Build the interface (needs [Node.js](https://nodejs.org) 24) | `npm ci --ignore-scripts && npm run build` in `apps/desktop` |
-| Run the desktop application, after building the interface | `cargo run --package optimizer-desktop` |
-| Work on the interface | `npm run dev` in `apps/desktop`, and `cargo run --package optimizer-desktop --no-default-features` in another terminal. Reload with F5 |
+| Run the desktop application, after building the interface | `cargo run --package vitrale-desktop` |
+| Work on the interface | `npm run dev` in `apps/desktop`, and `cargo run --package vitrale-desktop --no-default-features` in another terminal. Reload with F5 |
 | Test | `cargo test --workspace` |
 | Lint | `cargo clippy --workspace --all-targets --all-features -- -D warnings` |
 | Regenerate TypeScript | `cargo contracts` |
@@ -33,7 +33,7 @@ Open a new terminal afterwards. WinLibs provides `dlltool` and the assembler it 
 Installers need [Node.js](https://nodejs.org):
 
 ```sh
-node scripts/third-party-licenses.mjs optimizer-desktop dist/THIRD-PARTY-LICENSES.txt
+node scripts/third-party-licenses.mjs vitrale-desktop dist/THIRD-PARTY-LICENSES.txt
 cd apps/desktop
 npx @tauri-apps/cli@2.13.1 build --config tauri.package.json
 ```
@@ -44,12 +44,12 @@ Lint the Linux code from Windows, without a linker:
 
 ```sh
 rustup target add x86_64-unknown-linux-gnu
-cargo clippy --workspace --exclude optimizer-desktop --all-targets --target x86_64-unknown-linux-gnu -- -D warnings
+cargo clippy --workspace --exclude vitrale-desktop --all-targets --target x86_64-unknown-linux-gnu -- -D warnings
 ```
 
 ## Data directory
 
-Set `OPTIMIZER_DATA_DIR` to an absolute path to keep your own configuration out of your tests. Otherwise the order is `portable.marker` next to the program, and then `%LOCALAPPDATA%\Optimizer` or `$XDG_CONFIG_HOME/optimizer`.
+Set `VITRALE_DATA_DIR` to an absolute path to keep your own configuration out of your tests. Otherwise the order is `portable.marker` next to the program, and then `%LOCALAPPDATA%\Vitrale` or `$XDG_CONFIG_HOME/vitrale`.
 
 ## Tests
 

@@ -1,6 +1,6 @@
 use std::mem::size_of;
 
-use optimizer_shared::{
+use vitrale_shared::{
     Battery, GpuInfo, GpuKind, InstalledApp, PowerSource, PowerStatus, Reading, UnavailableReason,
     WindowsInfo,
 };

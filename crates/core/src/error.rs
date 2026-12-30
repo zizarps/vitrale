@@ -1,8 +1,8 @@
 use std::io;
 use std::path::PathBuf;
 
-use optimizer_engine::EngineError;
-use optimizer_shared::{ErrorCode, ErrorReport, LocalizedText};
+use vitrale_engine::EngineError;
+use vitrale_shared::{ErrorCode, ErrorReport, LocalizedText};
 
 /// Any failure of the core. Convert it with [`CoreError::report`] to show it.
 #[derive(Debug, thiserror::Error)]

@@ -19,14 +19,14 @@ body:
     id: version
     attributes:
       label: Version
-      description: Output of `optimizer --version`
+      description: Output of `vitrale --version`
     validations:
       required: true
   - type: textarea
     id: system
     attributes:
       label: System
-      description: Output of `optimizer info`. Remove anything you do not want to publish.
+      description: Output of `vitrale info`. Remove anything you do not want to publish.
       render: text
     validations:
       required: true

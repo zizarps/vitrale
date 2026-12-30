@@ -2,7 +2,7 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError, mpsc};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
-use optimizer_shared::Snapshot;
+use vitrale_shared::Snapshot;
 
 use crate::{MonitorError, Sampler, SamplerOptions};
 

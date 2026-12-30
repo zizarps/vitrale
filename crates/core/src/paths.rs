@@ -8,7 +8,7 @@ use crate::CoreError;
 /// File whose presence next to the executable selects portable mode.
 pub const PORTABLE_MARKER: &str = "portable.marker";
 
-const OVERRIDE_VARIABLE: &str = "OPTIMIZER_DATA_DIR";
+const OVERRIDE_VARIABLE: &str = "VITRALE_DATA_DIR";
 
 /// How the application stores its data.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -18,7 +18,7 @@ pub enum InstallMode {
     Portable,
     /// Per-user directory of the operating system.
     Installed,
-    /// Directory given by `OPTIMIZER_DATA_DIR`.
+    /// Directory given by `VITRALE_DATA_DIR`.
     Custom,
 }
 
@@ -79,11 +79,11 @@ impl DataPaths {
         }
 
         let root = if cfg!(windows) {
-            absolute("LOCALAPPDATA").map(|base| base.join("Optimizer"))
+            absolute("LOCALAPPDATA").map(|base| base.join("Vitrale"))
         } else {
             absolute("XDG_CONFIG_HOME")
                 .or_else(|| absolute("HOME").map(|home| home.join(".config")))
-                .map(|base| base.join("optimizer"))
+                .map(|base| base.join("vitrale"))
         };
         root.map(|root| Self {
             mode: InstallMode::Installed,
@@ -122,7 +122,7 @@ mod tests {
     #[test]
     fn marker_selects_portable_mode() {
         let directory = tempfile::tempdir().expect("tempdir");
-        let executable = directory.path().join("optimizer.exe");
+        let executable = directory.path().join("vitrale.exe");
         fs::write(directory.path().join(PORTABLE_MARKER), "").expect("marker");
         let paths = DataPaths::resolve(&executable, |_| None).expect("paths");
         assert_eq!(paths.mode, InstallMode::Portable);
@@ -134,7 +134,7 @@ mod tests {
     fn installed_mode_uses_the_user_directory() {
         let home = tempfile::tempdir().expect("tempdir");
         let base = home.path().as_os_str().to_owned();
-        let paths = DataPaths::resolve(&home.path().join("bin").join("optimizer"), |name| {
+        let paths = DataPaths::resolve(&home.path().join("bin").join("vitrale"), |name| {
             matches!(name, "LOCALAPPDATA" | "XDG_CONFIG_HOME").then(|| base.clone())
         })
         .expect("paths");
@@ -144,7 +144,7 @@ mod tests {
 
     #[test]
     fn override_must_be_absolute() {
-        let error = DataPaths::resolve(Path::new("optimizer"), |name| {
+        let error = DataPaths::resolve(Path::new("vitrale"), |name| {
             (name == OVERRIDE_VARIABLE).then(|| "relative/dir".into())
         });
         assert!(matches!(error, Err(CoreError::DataDirectory(_))));
@@ -152,7 +152,7 @@ mod tests {
 
     #[test]
     fn missing_home_is_an_error() {
-        let error = DataPaths::resolve(Path::new("optimizer"), |_| None);
+        let error = DataPaths::resolve(Path::new("vitrale"), |_| None);
         assert!(matches!(error, Err(CoreError::DataDirectory(_))));
     }
 }

@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
-use optimizer_shared::{ProcessInfo, ProcessNode};
 use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
+use vitrale_shared::{ProcessInfo, ProcessNode};
 
 /// Order of a process list.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -20,7 +20,7 @@ pub enum ProcessSort {
 pub fn sort_processes(processes: &mut [ProcessInfo], sort: ProcessSort) {
     let cpu = |process: &ProcessInfo| process.cpu_percent.value().copied().unwrap_or(0.0);
     let disk = |process: &ProcessInfo| {
-        let rate = |reading: &optimizer_shared::Reading<u64>| reading.value().copied().unwrap_or(0);
+        let rate = |reading: &vitrale_shared::Reading<u64>| reading.value().copied().unwrap_or(0);
         rate(&process.read_bytes_per_second).saturating_add(rate(&process.write_bytes_per_second))
     };
     processes.sort_by(|left, right| {
@@ -132,7 +132,7 @@ fn in_cycle(start: usize, parents: &[Option<usize>]) -> bool {
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use optimizer_shared::{Reading, UnavailableReason};
+    use vitrale_shared::{Reading, UnavailableReason};
 
     use super::*;
 

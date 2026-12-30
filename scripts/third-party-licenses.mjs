@@ -51,7 +51,7 @@ for (const item of list) {
     ].join("\n"),
   );
 }
-if (name === "optimizer-desktop") {
+if (name === "vitrale-desktop") {
   const modules = join(import.meta.dirname, "../apps/desktop/node_modules");
   const read = (path) => readFileSync(join(modules, path), "utf8");
   for (const font of ["inter", "sora"]) {

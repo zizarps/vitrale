@@ -5,8 +5,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use clap::{ArgGroup, Args, Subcommand};
-use optimizer_core::{CoreError, Engine};
-use optimizer_shared::{ChangeRecord, GameProfile};
+use vitrale_core::{CoreError, Engine};
+use vitrale_shared::{ChangeRecord, GameProfile};
 
 use crate::output::Output;
 use crate::{Failure, views};
@@ -14,7 +14,7 @@ use crate::{Failure, views};
 #[derive(Args)]
 #[command(group = ArgGroup::new("what").required(true).multiple(true))]
 pub(crate) struct ApplyArgs {
-    /// Identifiers shown by `optimizer optimizations`
+    /// Identifiers shown by `vitrale optimizations`
     #[arg(group = "what")]
     ids: Vec<String>,
     /// Set of optimizations: gaming, performance, battery or privacy
@@ -28,7 +28,7 @@ pub(crate) struct ApplyArgs {
 #[derive(Args)]
 #[command(group = ArgGroup::new("what").required(true))]
 pub(crate) struct RestoreArgs {
-    /// Record shown by `optimizer history`
+    /// Record shown by `vitrale history`
     #[arg(group = "what")]
     record: Option<String>,
     /// Undo every active change, newest first
@@ -54,12 +54,12 @@ pub(crate) enum StartupAction {
     List,
     /// Let a program start with the session
     Enable {
-        /// Identifier shown by `optimizer startup list`
+        /// Identifier shown by `vitrale startup list`
         id: String,
     },
     /// Prevent a program from starting with the session
     Disable {
-        /// Identifier shown by `optimizer startup list`
+        /// Identifier shown by `vitrale startup list`
         id: String,
     },
 }

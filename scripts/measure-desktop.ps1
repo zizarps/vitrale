@@ -7,12 +7,12 @@ Memory is the private working set, the figure of Task Manager. Adding whole
 working sets would count shared pages several times.
 #>
 param(
-    [string] $Binary = (Join-Path $PSScriptRoot '..\target\release\optimizer-desktop.exe'),
+    [string] $Binary = (Join-Path $PSScriptRoot '..\target\release\vitrale-desktop.exe'),
     [int] $Seconds = 15
 )
 $ErrorActionPreference = 'Stop'
 $Binary = (Resolve-Path $Binary).Path
-$env:OPTIMIZER_DATA_DIR = Join-Path ([IO.Path]::GetTempPath()) "optimizer-measure-$PID"
+$env:VITRALE_DATA_DIR = Join-Path ([IO.Path]::GetTempPath()) "vitrale-measure-$PID"
 
 function Get-Tree([int] $Root) {
     $all = Get-CimInstance Win32_Process -Property ProcessId, ParentProcessId, CreationDate
@@ -58,7 +58,7 @@ Add-Type -Namespace Native -Name Window -MemberDefinition @'
 
 # MainWindowHandle can return a temporary window of the start.
 function Get-AppWindow([Diagnostics.Process] $App) {
-    $window = [Native.Window]::FindWindow('Tauri Window', 'Optimizer')
+    $window = [Native.Window]::FindWindow('Tauri Window', 'Vitrale')
     [uint32] $owner = 0
     [void] [Native.Window]::GetWindowThreadProcessId($window, [ref] $owner)
     if ($owner -eq $App.Id -and [Native.Window]::IsWindowVisible($window)) { $window }

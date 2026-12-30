@@ -2174,96 +2174,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
-name = "optimizer-cli"
-version = "0.1.0"
-dependencies = [
- "clap",
- "ctrlc",
- "optimizer-core",
- "optimizer-shared",
- "serde",
- "serde_json",
- "tempfile",
- "tracing",
-]
-
-[[package]]
-name = "optimizer-core"
-version = "0.1.0"
-dependencies = [
- "optimizer-engine",
- "optimizer-monitoring",
- "optimizer-shared",
- "optimizer-system",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.27",
- "toml",
- "tracing",
- "tracing-subscriber",
- "ts-rs",
-]
-
-[[package]]
-name = "optimizer-desktop"
-version = "0.1.0"
-dependencies = [
- "optimizer-core",
- "optimizer-shared",
- "serde",
- "tauri",
- "tauri-build",
- "tracing",
-]
-
-[[package]]
-name = "optimizer-engine"
-version = "0.1.0"
-dependencies = [
- "optimizer-shared",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.27",
- "tracing",
- "windows",
- "windows-registry",
-]
-
-[[package]]
-name = "optimizer-monitoring"
-version = "0.1.0"
-dependencies = [
- "nvml-wrapper",
- "optimizer-shared",
- "optimizer-system",
- "sysinfo",
- "tempfile",
- "tracing",
- "windows",
-]
-
-[[package]]
-name = "optimizer-shared"
-version = "0.1.0"
-dependencies = [
- "serde",
- "ts-rs",
-]
-
-[[package]]
-name = "optimizer-system"
-version = "0.1.0"
-dependencies = [
- "optimizer-shared",
- "sysinfo",
- "tempfile",
- "windows",
- "windows-registry",
-]
-
-[[package]]
 name = "option-ext"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3766,6 +3676,96 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+
+[[package]]
+name = "vitrale-cli"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "ctrlc",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tracing",
+ "vitrale-core",
+ "vitrale-shared",
+]
+
+[[package]]
+name = "vitrale-core"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.27",
+ "toml",
+ "tracing",
+ "tracing-subscriber",
+ "ts-rs",
+ "vitrale-engine",
+ "vitrale-monitoring",
+ "vitrale-shared",
+ "vitrale-system",
+]
+
+[[package]]
+name = "vitrale-desktop"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "tauri",
+ "tauri-build",
+ "tracing",
+ "vitrale-core",
+ "vitrale-shared",
+]
+
+[[package]]
+name = "vitrale-engine"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.27",
+ "tracing",
+ "vitrale-shared",
+ "windows",
+ "windows-registry",
+]
+
+[[package]]
+name = "vitrale-monitoring"
+version = "0.1.0"
+dependencies = [
+ "nvml-wrapper",
+ "sysinfo",
+ "tempfile",
+ "tracing",
+ "vitrale-shared",
+ "vitrale-system",
+ "windows",
+]
+
+[[package]]
+name = "vitrale-shared"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "ts-rs",
+]
+
+[[package]]
+name = "vitrale-system"
+version = "0.1.0"
+dependencies = [
+ "sysinfo",
+ "tempfile",
+ "vitrale-shared",
+ "windows",
+ "windows-registry",
+]
 
 [[package]]
 name = "vswhom"

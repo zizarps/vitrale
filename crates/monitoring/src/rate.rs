@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use optimizer_shared::{Reading, UnavailableReason};
+use vitrale_shared::{Reading, UnavailableReason};
 
 /// Converts a byte delta into bytes per second.
 ///

@@ -1,5 +1,5 @@
 [package]
-name = "optimizer-core"
+name = "vitrale-core"
 description = "UI-independent application facade: paths, configuration, logging, translations"
 version.workspace = true
 edition.workspace = true
@@ -11,10 +11,10 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-optimizer-engine = { version = "0.1.0", path = "../engine" }
-optimizer-monitoring = { version = "0.1.0", path = "../monitoring" }
-optimizer-shared = { version = "0.1.0", path = "../shared" }
-optimizer-system = { version = "0.1.0", path = "../system" }
+vitrale-engine = { version = "0.1.0", path = "../engine" }
+vitrale-monitoring = { version = "0.1.0", path = "../monitoring" }
+vitrale-shared = { version = "0.1.0", path = "../shared" }
+vitrale-system = { version = "0.1.0", path = "../system" }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 thiserror = "2.0.27"
@@ -28,4 +28,4 @@ tempfile = "3.27.0"
 
 [features]
 # Generates the TypeScript declarations in contracts/typescript.
-ts = ["dep:ts-rs", "optimizer-shared/ts"]
+ts = ["dep:ts-rs", "vitrale-shared/ts"]

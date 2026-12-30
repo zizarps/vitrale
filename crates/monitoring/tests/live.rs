@@ -4,8 +4,8 @@ use std::sync::mpsc;
 use std::thread::sleep;
 use std::time::Duration;
 
-use optimizer_monitoring::{Monitor, Sampler, SamplerOptions, capabilities};
-use optimizer_shared::{Reading, UnavailableReason};
+use vitrale_monitoring::{Monitor, Sampler, SamplerOptions, capabilities};
+use vitrale_shared::{Reading, UnavailableReason};
 
 const OPTIONS: SamplerOptions = SamplerOptions {
     top_processes: 5,

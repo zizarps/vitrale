@@ -60,14 +60,14 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 - Aplicar optimizaciones sobre los ajustes reales. Las pruebas usan memoria, una clave
   temporal del registro y directorios temporales.
 - Linux en un equipo real, Windows 10 y la compilación con MSVC.
-- Los flujos de CI y de publicación, nunca ejecutados en GitHub.
+- El flujo de publicación, nunca ejecutado en GitHub.
 
 ## Pendiente
 
-1. Primer push y primera ejecución del CI.
+1. Unir la rama de trabajo a `main`.
 2. Probar en Windows 10 y en un Linux con hardware real.
-3. Confirmar el nombre, el titular del copyright y el identificador
-   `io.github.zizarps.optimizer` de `apps/desktop/tauri.conf.json`.
+3. Confirmar el titular del copyright y el identificador
+   `io.github.zizarps.vitrale` de `apps/desktop/tauri.conf.json`.
 4. Diseño: el logo y el icono son un dibujo propio. Si se quiere usar, falta la imagen de fondo de Figma con
    su licencia. Ahora el fondo es un dibujo propio del shader.
 5. Activar "Private vulnerability reporting" en GitHub; `SECURITY.md` depende de ello.

@@ -6,7 +6,7 @@
 use std::fs;
 use std::path::Path;
 
-use optimizer_shared::{
+use vitrale_shared::{
     Battery, DesktopSession, DisplayServer, DistroFamily, GpuInfo, GpuKind, InstalledApp,
     PowerSource, PowerStatus, Reading, UnavailableReason,
 };
@@ -30,10 +30,10 @@ fn read_hex(path: &Path) -> Option<u32> {
 
 /// Describes the distribution and session of the current process.
 #[cfg(target_os = "linux")]
-pub fn session_info() -> optimizer_shared::LinuxInfo {
+pub fn session_info() -> vitrale_shared::LinuxInfo {
     let id = sysinfo::System::distribution_id();
     let variable = |name: &str| std::env::var(name).unwrap_or_default();
-    optimizer_shared::LinuxInfo {
+    vitrale_shared::LinuxInfo {
         distro_family: distro_family(&id, &sysinfo::System::distribution_id_like()),
         distro_id: id,
         desktop: desktop_session(&variable("XDG_CURRENT_DESKTOP")),

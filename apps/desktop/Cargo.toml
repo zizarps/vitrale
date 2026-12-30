@@ -1,6 +1,6 @@
 [package]
-name = "optimizer-desktop"
-description = "Desktop application for the optimizer core"
+name = "vitrale-desktop"
+description = "Desktop application for the Vitrale core"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -19,8 +19,8 @@ custom-protocol = ["tauri/custom-protocol"]
 tauri-build = "2.8.1"
 
 [dependencies]
-optimizer-core = { version = "0.1.0", path = "../../crates/core" }
-optimizer-shared = { version = "0.1.0", path = "../../crates/shared" }
+vitrale-core = { version = "0.1.0", path = "../../crates/core" }
+vitrale-shared = { version = "0.1.0", path = "../../crates/shared" }
 serde = { version = "1.0.230", features = ["derive"] }
 tauri = { version = "2.13.1", default-features = false, features = ["wry", "compression", "common-controls-v6", "x11"] }
 tracing = "0.1.45"

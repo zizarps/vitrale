@@ -17,17 +17,17 @@ import type { Snapshot } from "../contracts/typescript/Snapshot";
 The CLI prints the same types:
 
 ```sh
-optimizer info --json                    # SystemInfo
-optimizer status --json                  # Snapshot
-optimizer monitor --json --count 60      # one Snapshot per line
-optimizer processes --json               # ProcessInfo[]
-optimizer processes --tree --json        # ProcessNode[]
-optimizer capabilities --json            # Capability[]
-optimizer config show --json             # Config
-optimizer optimizations --json           # Optimization[]
-optimizer history --json                 # ChangeRecord[]
-optimizer clean --json                   # CleanupReport[]
-optimizer diagnose --json                # Finding[]
+vitrale info --json                    # SystemInfo
+vitrale status --json                  # Snapshot
+vitrale monitor --json --count 60      # one Snapshot per line
+vitrale processes --json               # ProcessInfo[]
+vitrale processes --tree --json        # ProcessNode[]
+vitrale capabilities --json            # Capability[]
+vitrale config show --json             # Config
+vitrale optimizations --json           # Optimization[]
+vitrale history --json                 # ChangeRecord[]
+vitrale clean --json                   # CleanupReport[]
+vitrale diagnose --json                # Finding[]
 ```
 
 Output is `{ "contract_version": 1, "data": … }`. Errors go to standard error as `{ "contract_version": 1, "error": ErrorReport }` with exit code 1.

@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use optimizer_shared::LocalizedText;
+use vitrale_shared::LocalizedText;
 
 use crate::CoreError;
 
@@ -90,9 +90,9 @@ impl Catalog {
 mod tests {
     use std::collections::BTreeSet;
 
-    use optimizer_engine::catalog::{DEFINITIONS, Platform, profiles};
-    use optimizer_engine::cleanup::KINDS;
-    use optimizer_shared::{
+    use vitrale_engine::catalog::{DEFINITIONS, Platform, profiles};
+    use vitrale_engine::cleanup::KINDS;
+    use vitrale_shared::{
         CapabilityId, ErrorCode, OptimizationState, RecordStatus, Severity, UnavailableReason,
     };
 

@@ -1,5 +1,5 @@
 [package]
-name = "optimizer-monitoring"
+name = "vitrale-monitoring"
 description = "Live resource and process sampling"
 version.workspace = true
 edition.workspace = true
@@ -12,8 +12,8 @@ workspace = true
 
 [dependencies]
 nvml-wrapper = "0.13.0"
-optimizer-shared = { version = "0.1.0", path = "../shared" }
-optimizer-system = { version = "0.1.0", path = "../system" }
+vitrale-shared = { version = "0.1.0", path = "../shared" }
+vitrale-system = { version = "0.1.0", path = "../system" }
 sysinfo = { version = "0.40.5", default-features = false, features = ["system", "disk", "network"] }
 tracing = "0.1.45"
 

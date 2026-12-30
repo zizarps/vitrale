@@ -1,13 +1,13 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use optimizer_shared::{
-    CpuSample, DiskSample, GpuSample, MemorySample, NetworkSample, ProcessInfo, Reading,
-    SensorSample, Snapshot, UnavailableReason,
-};
 use sysinfo::{
     DiskRefreshKind, Disks, MINIMUM_CPU_UPDATE_INTERVAL, Networks, ProcessRefreshKind,
     ProcessesToUpdate, System, UpdateKind,
+};
+use vitrale_shared::{
+    CpuSample, DiskSample, GpuSample, MemorySample, NetworkSample, ProcessInfo, Reading,
+    SensorSample, Snapshot, UnavailableReason,
 };
 
 use crate::MonitorError;
@@ -52,7 +52,7 @@ impl Sampler {
             system: System::new()?,
             disks: Disks::new()?,
             networks: Networks::new()?,
-            adapters: optimizer_system::gpus()
+            adapters: vitrale_system::gpus()
                 .into_iter()
                 .map(|gpu| gpu.adapter_id)
                 .collect(),
@@ -103,7 +103,7 @@ impl Sampler {
             disks: self.disk_activity(elapsed),
             networks: self.network_activity(elapsed),
             sensors: self.sensors(),
-            power: optimizer_system::power_status(),
+            power: vitrale_system::power_status(),
             process_count,
             top_processes: processes,
         }

@@ -2,7 +2,7 @@
 
 Every optimization is a preference of the current user that the system already lets the user change. None needs administrator rights, and none promises a number of frames per second: measure your own case.
 
-`optimizer optimizations` shows the exact values on your machine.
+`vitrale optimizations` shows the exact values on your machine.
 
 ## Windows
 

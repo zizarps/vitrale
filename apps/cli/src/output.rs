@@ -1,9 +1,9 @@
 use std::fmt::Write as _;
 use std::io::{self, Write};
 
-use optimizer_core::{Catalog, Locale};
-use optimizer_shared::{CONTRACT_VERSION, ErrorReport, LocalizedText, Reading};
 use serde::Serialize;
+use vitrale_core::{Catalog, Locale};
+use vitrale_shared::{CONTRACT_VERSION, ErrorReport, LocalizedText, Reading};
 
 #[derive(Serialize)]
 struct Envelope<'a, T> {

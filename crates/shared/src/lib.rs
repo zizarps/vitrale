@@ -1,4 +1,4 @@
-//! Typed contract between the optimizer core and anything that presents it.
+//! Typed contract between the Vitrale core and anything that presents it.
 //!
 //! These types carry data and translation keys, never user-facing sentences.
 //! TypeScript declarations are generated from them with `cargo contracts`.

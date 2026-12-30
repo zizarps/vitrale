@@ -1,4 +1,4 @@
-//! Desktop application: typed commands over `optimizer-core` and a window.
+//! Desktop application: typed commands over `vitrale-core` and a window.
 //!
 //! Commands name items of closed lists. None accepts a command line, a path
 //! or a registry key, because the interface is not trusted with them.
@@ -12,14 +12,14 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError, mpsc};
 use std::thread;
 use std::time::Duration;
 
-use optimizer_core::{Catalog, Config, CoreError, Engine, Monitor, init_logging};
-use optimizer_shared::{
-    Capability, ChangeRecord, CleanupReport, ErrorReport, Finding, GameProfile, InstalledApp,
-    Optimization, ProcessInfo, Profile, StartupEntry, SystemInfo,
-};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, State};
 use tracing::level_filters::LevelFilter;
+use vitrale_core::{Catalog, Config, CoreError, Engine, Monitor, init_logging};
+use vitrale_shared::{
+    Capability, ChangeRecord, CleanupReport, ErrorReport, Finding, GameProfile, InstalledApp,
+    Optimization, ProcessInfo, Profile, StartupEntry, SystemInfo,
+};
 
 /// Time observed to compute rates.
 const WINDOW: Duration = Duration::from_secs(1);

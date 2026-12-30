@@ -1,4 +1,4 @@
-use optimizer_shared::{OptimizationCategory, Profile, Risk};
+use vitrale_shared::{OptimizationCategory, Profile, Risk};
 
 use crate::store::{Target, Value};
 

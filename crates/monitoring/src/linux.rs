@@ -2,8 +2,8 @@
 
 use std::path::Path;
 
-use optimizer_shared::{GpuSample, Reading, SensorSample, SensorSource, UnavailableReason};
-use optimizer_system::linux::{entries, read_attribute, read_number};
+use vitrale_shared::{GpuSample, Reading, SensorSample, SensorSource, UnavailableReason};
+use vitrale_system::linux::{entries, read_attribute, read_number};
 
 const NOT_EXPOSED: UnavailableReason = UnavailableReason::NotExposedByHardware;
 
