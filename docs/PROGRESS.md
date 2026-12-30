@@ -64,11 +64,10 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 
 ## Pendiente
 
-1. Unir la rama de trabajo a `main`.
-2. Probar en Windows 10 y en un Linux con hardware real.
-3. Confirmar el titular del copyright y el identificador
+1. Probar en Windows 10 y en un Linux con hardware real.
+2. Confirmar el titular del copyright y el identificador
    `io.github.zizarps.vitrale` de `apps/desktop/tauri.conf.json`.
-4. Diseño: el logo y el icono son un dibujo propio. Si se quiere usar, falta la imagen de fondo de Figma con
+3. Diseño: el logo y el icono son un dibujo propio. Si se quiere usar, falta la imagen de fondo de Figma con
    su licencia. Ahora el fondo es un dibujo propio del shader.
-5. Activar "Private vulnerability reporting" en GitHub; `SECURITY.md` depende de ello.
-6. Firmar los instaladores de Windows, si hay certificado.
+4. Activar "Private vulnerability reporting" en GitHub; `SECURITY.md` depende de ello.
+5. Firmar los instaladores de Windows, si hay certificado.
