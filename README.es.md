@@ -76,4 +76,9 @@ La documentación técnica está en inglés, en [docs](docs/ARCHITECTURE.md). Pa
 
 ## Licencia
 
-[MIT](LICENSE)
+El código fuente está bajo licencia [MIT](LICENSE).
+
+Los recursos de terceros mantienen su propia licencia y no están cubiertos por MIT:
+
+- Iconos: [Solar Icon Set](https://github.com/480-Design/Solar-Icon-Set) de 480 Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Fuentes: Inter y Sora, [SIL Open Font License 1.1](https://openfontlicense.org)
