@@ -13,7 +13,7 @@ Actualizado: 2026-12-29. Leer esto primero al retomar el proyecto.
 | 4. Limpieza y mantenimiento | Hecha: temporales, volcados, cachés, inicio y lista de aplicaciones |
 | 5. Optimizaciones y perfiles | Hecha: 8 en Windows y 4 en Linux |
 | 6. Juegos y diagnóstico | Hecha |
-| 7. Interfaz gráfica | Las siete secciones funcionan en Windows 11 con el diseño de Figma. Faltan logo e icono definitivos |
+| 7. Interfaz gráfica | Las siete secciones funcionan en Windows 11 con el diseño de Figma. Falta probarla en Linux |
 | 8. Distribución | Paquete portable probado. Instaladores y publicación escritos, sin publicar nada |
 
 Todo cambio muestra antes una vista previa, guarda los valores anteriores y se puede
@@ -68,7 +68,7 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 2. Probar en Windows 10 y en un Linux con hardware real.
 3. Confirmar el nombre, el titular del copyright y el identificador
    `io.github.zizarps.optimizer` de `apps/desktop/tauri.conf.json`.
-4. Diseño: logo, icono de la aplicación y, si se quiere usar, la imagen de fondo de Figma con
+4. Diseño: el logo y el icono son un dibujo propio. Si se quiere usar, falta la imagen de fondo de Figma con
    su licencia. Ahora el fondo es un dibujo propio del shader.
 5. Activar "Private vulnerability reporting" en GitHub; `SECURITY.md` depende de ello.
 6. Firmar los instaladores de Windows, si hay certificado.

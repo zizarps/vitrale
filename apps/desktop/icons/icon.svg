@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b1a78"/>
+      <stop offset=".55" stop-color="#1d0f47"/>
+      <stop offset="1" stop-color="#0b0720"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3a3b0"/>
+      <stop offset=".25" stop-color="#5f86dc"/>
+      <stop offset="1" stop-color="#2a1a66" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".25"/>
+    </linearGradient>
+    <clipPath id="shape"><rect x="32" y="32" width="960" height="960" rx="224"/></clipPath>
+  </defs>
+  <g clip-path="url(#shape)">
+    <path fill="url(#base)" d="M0 0h1024v1024H0z"/>
+    <path fill="url(#fold)" d="M0 800C260 760 400 560 620 540s290-90 404-200v684H0z"/>
+  </g>
+  <rect x="38" y="38" width="948" height="948" rx="218" fill="none" stroke="url(#edge)" stroke-width="12"/>
+  <path fill="#fff" transform="translate(176 176) scale(21)" d="M16 2a14 14 0 1 0 14 14h-4a10 10 0 1 1-10-10zM20 2h10v10h-4V8.8L17.4 17.4l-2.8-2.8L23.2 6H20z"/>
+</svg>
