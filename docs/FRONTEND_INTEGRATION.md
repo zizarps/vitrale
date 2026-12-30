@@ -52,7 +52,7 @@ function show(reading: Reading<number>, t: (key: string) => string) {
 
 **Units.** Bytes, bytes per second, degrees Celsius, watts, MHz, and percentages from 0 to 100. `ProcessInfo.cpu_percent` is a share of the whole processor, like Task Manager.
 
-**Identifiers.** `GpuSample.adapter_id` matches `GpuInfo.adapter_id`, and `DiskSample.mount_point` matches `VolumeInfo.mount_point`. Adapter identifiers change after a restart; do not store them.
+**Identifiers.** `GpuSample.adapter_id` and `MonitorInfo.adapter_id` match `GpuInfo.adapter_id`, and `DiskSample.mount_point` matches `VolumeInfo.mount_point`. Adapter identifiers change after a restart; do not store them.
 
 **Untrusted text.** Process, volume and network names come from third parties. Insert them as text, never as HTML.
 

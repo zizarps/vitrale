@@ -15,7 +15,9 @@
 | --- | --- | --- |
 | Processor, memory, disks, network, processes | Yes | Yes |
 | GPU load and memory | Any adapter with a WDDM 2 driver | amdgpu only |
-| Integrated or discrete GPU | Hybrid machines only | No |
+| Integrated or discrete GPU | Yes, from Windows 10 2004. Before, hybrid machines only | No |
+| Monitors and refresh rate | Yes | No |
+| Memory speed | Yes, when the firmware reports it | Administrator only |
 | Processor temperature | No | hwmon |
 | Fans | NVIDIA cards that report them | hwmon |
 | Power draw | NVIDIA | hwmon |
@@ -33,5 +35,9 @@
 **Processor temperature on Windows** needs a kernel driver. The ACPI thermal zone readable without one gave a constant 28 °C on the test laptop, so it is not presented as the processor temperature.
 
 **NVIDIA sensors** are off by default because polling them can keep the discrete GPU of a laptop awake. Enable them with `vitrale config set monitoring.nvidia_sensors true`.
+
+**Memory speed** compares the speed in use with the one the firmware declares, or the one in the part number of G.Skill, Corsair and Kingston modules when it is higher. With XMP or EXPO off, many boards only declare the base speed, so modules of other makers can go unnoticed.
+
+**Monitor connected to the motherboard** is only reported on computers without a battery or a built-in screen, when every monitor is on the integrated GPU and there is a discrete one. It was tested with prepared data, not on a real desktop computer.
 
 **Processor load** follows the share of time in use. The Windows 11 Task Manager can show a higher figure because it also accounts for turbo frequency.

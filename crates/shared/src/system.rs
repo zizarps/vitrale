@@ -130,6 +130,40 @@ pub struct MemoryInfo {
     pub total_bytes: u64,
     /// Page file or swap capacity in bytes.
     pub swap_total_bytes: u64,
+    /// Speed of the modules.
+    pub speed: Reading<MemorySpeed>,
+}
+
+/// Transfer rate of the memory modules, in millions per second.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub struct MemorySpeed {
+    /// Speed in use.
+    pub configured_mts: u32,
+    /// Speed that every installed module supports, according to its maker.
+    pub rated_mts: u32,
+}
+
+/// A monitor in use.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub struct MonitorInfo {
+    /// Model, or the name of the output when it does not declare one.
+    pub name: String,
+    /// Graphics adapter it is connected to, as in `GpuInfo::adapter_id`.
+    pub adapter_id: String,
+    /// Whether it is the screen of a laptop or an all-in-one.
+    pub internal: bool,
+    /// Width of the current mode in pixels.
+    pub width: u32,
+    /// Height of the current mode in pixels.
+    pub height: u32,
+    /// Current refresh rate.
+    pub refresh_hz: u32,
+    /// Highest refresh rate at the current resolution.
+    pub max_refresh_hz: u32,
+    /// Whether Windows changes the refresh rate by itself.
+    pub dynamic_refresh: bool,
 }
 
 /// Relationship of a GPU with the processor.
@@ -243,6 +277,8 @@ pub struct SystemInfo {
     pub memory: MemoryInfo,
     /// Graphics adapters.
     pub gpus: Vec<GpuInfo>,
+    /// Monitors in use.
+    pub monitors: Reading<Vec<MonitorInfo>>,
     /// Mounted volumes.
     pub volumes: Vec<VolumeInfo>,
     /// Power state.

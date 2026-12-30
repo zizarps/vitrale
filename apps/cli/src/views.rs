@@ -41,6 +41,10 @@ pub(crate) fn info(text: &mut Text<'_>, info: &SystemInfo) {
         &format!("{physical} / {}", info.cpu.logical_cores),
     );
     text.field("label.memory", &bytes(info.memory.total_bytes));
+    let speed = text.reading(&info.memory.speed, |speed| {
+        format!("{} / {} MT/s", speed.configured_mts, speed.rated_mts)
+    });
+    text.field("label.memory_speed", &speed);
     text.field("label.swap", &bytes(info.memory.swap_total_bytes));
     for gpu in &info.gpus {
         let kind = match gpu.kind {
@@ -55,6 +59,29 @@ pub(crate) fn info(text: &mut Text<'_>, info: &SystemInfo) {
             "label.gpu",
             &format!("{}{kind}, {memory}, {label} {driver}", gpu.name),
         );
+    }
+    if let Reading::Available { value: monitors } = &info.monitors {
+        for monitor in monitors {
+            let gpu = info
+                .gpus
+                .iter()
+                .find(|gpu| gpu.adapter_id == monitor.adapter_id)
+                .map_or_else(String::new, |gpu| format!(", {}", gpu.name));
+            text.field(
+                "label.monitor",
+                &format!(
+                    "{}, {}x{}, {} / {} Hz{gpu}",
+                    monitor.name,
+                    monitor.width,
+                    monitor.height,
+                    monitor.refresh_hz,
+                    monitor.max_refresh_hz
+                ),
+            );
+        }
+    } else {
+        let reason = text.reading(&info.monitors, |_| String::new());
+        text.field("label.monitor", &reason);
     }
     for volume in &info.volumes {
         let space = text.format(

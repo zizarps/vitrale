@@ -2,14 +2,17 @@
 //!
 //! Everything here is read-only.
 
+#[cfg(windows)]
+mod displays;
 pub mod linux;
+mod smbios;
 #[cfg(windows)]
 mod windows;
 
 use sysinfo::{CpuRefreshKind, DiskKind, DiskRefreshKind, Disks, MemoryRefreshKind, System};
 use vitrale_shared::{
-    CpuInfo, GpuInfo, InstalledApp, MemoryInfo, OsFamily, OsInfo, PowerStatus, Reading,
-    StorageKind, SystemInfo, UnavailableReason, VolumeInfo,
+    CpuInfo, GpuInfo, InstalledApp, MemoryInfo, MonitorInfo, OsFamily, OsInfo, PowerStatus,
+    Reading, StorageKind, SystemInfo, UnavailableReason, VolumeInfo,
 };
 
 /// Failure to read basic system information.
@@ -40,8 +43,10 @@ pub fn system_info() -> Result<SystemInfo, SystemError> {
         memory: MemoryInfo {
             total_bytes: system.total_memory(),
             swap_total_bytes: system.total_swap(),
+            speed: smbios::memory_speed(),
         },
         gpus: gpus(),
+        monitors: monitors(),
         volumes: volumes()?,
         power: power_status(),
         uptime_seconds: System::uptime()?,
@@ -90,6 +95,15 @@ pub fn gpus() -> Vec<GpuInfo> {
     return linux::gpus(std::path::Path::new("/"));
     #[cfg(not(any(windows, target_os = "linux")))]
     return Vec::new();
+}
+
+/// Lists the monitors in use.
+pub fn monitors() -> Reading<Vec<MonitorInfo>> {
+    #[cfg(windows)]
+    return displays::monitors();
+    // Each Linux desktop has its own interface for this.
+    #[cfg(not(windows))]
+    return Reading::unavailable(UnavailableReason::NotSupportedByPlatform);
 }
 
 /// Reads the power source and battery.

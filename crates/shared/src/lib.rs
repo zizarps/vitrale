@@ -23,8 +23,8 @@ pub use monitor::{
 pub use reading::{Reading, UnavailableReason};
 pub use system::{
     Battery, CpuInfo, DesktopSession, DisplayServer, DistroFamily, GpuInfo, GpuKind, LinuxInfo,
-    MemoryInfo, OsFamily, OsInfo, PowerSource, PowerStatus, StorageKind, SystemInfo, VolumeInfo,
-    WindowsInfo,
+    MemoryInfo, MemorySpeed, MonitorInfo, OsFamily, OsInfo, PowerSource, PowerStatus, StorageKind,
+    SystemInfo, VolumeInfo, WindowsInfo,
 };
 pub use text::LocalizedText;
 

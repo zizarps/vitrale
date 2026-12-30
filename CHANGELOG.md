@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Startup programs and list of installed applications.
 - Optimizations that are active only while a game runs.
 - Diagnostics based on measurements.
+- Findings for a monitor below its refresh rate, a monitor connected to the motherboard, and memory below its speed.
 - Desktop application with glass drawn by its own shader, and a mode without transparency.
 - Capability report based on real readings.
 - Command line interface with text and JSON output.

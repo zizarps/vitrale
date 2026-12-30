@@ -1,4 +1,5 @@
-use std::mem::size_of;
+use std::ffi::c_void;
+use std::mem::{size_of, transmute};
 
 use vitrale_shared::{
     Battery, GpuInfo, GpuKind, InstalledApp, PowerSource, PowerStatus, Reading, UnavailableReason,
@@ -10,11 +11,15 @@ use windows::Wdk::Graphics::Direct3D::{
 };
 use windows::Win32::Foundation::LUID;
 use windows::Win32::Globalization::GetUserDefaultLocaleName;
+use windows::Win32::Graphics::DXCore::{IDXCoreAdapter, IDXCoreAdapterFactory, IsIntegrated};
 use windows::Win32::Graphics::Dxgi::{
     CreateDXGIFactory1, DXGI_ADAPTER_FLAG_SOFTWARE, IDXGIAdapter1, IDXGIDevice, IDXGIFactory1,
 };
+use windows::Win32::System::LibraryLoader::{
+    GetProcAddress, LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW,
+};
 use windows::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
-use windows::core::Interface;
+use windows::core::{GUID, HRESULT, Interface, s, w};
 use windows_registry::{CURRENT_USER, Key, LOCAL_MACHINE};
 
 const CURRENT_VERSION: &str = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
@@ -132,14 +137,51 @@ pub(crate) fn gpus() -> Vec<GpuInfo> {
     let Ok(factory) = (unsafe { CreateDXGIFactory1::<IDXGIFactory1>() }) else {
         return Vec::new();
     };
+    let dxcore = dxcore_factory();
     (0..)
         // SAFETY: the factory is alive; an index past the end returns an error and ends the loop.
         .map_while(|index| unsafe { factory.EnumAdapters1(index) }.ok())
-        .filter_map(|adapter| describe_adapter(&adapter))
+        .filter_map(|adapter| describe_adapter(&adapter, dxcore.as_ref()))
         .collect()
 }
 
-fn describe_adapter(adapter: &IDXGIAdapter1) -> Option<GpuInfo> {
+/// Windows 10 before version 2004 has no DXCore, so it is not linked.
+fn dxcore_factory() -> Option<IDXCoreAdapterFactory> {
+    type Create = unsafe extern "system" fn(*const GUID, *mut *mut c_void) -> HRESULT;
+
+    // SAFETY: only the system directory is searched, and the library stays loaded.
+    let library = unsafe { LoadLibraryExW(w!("dxcore.dll"), None, LOAD_LIBRARY_SEARCH_SYSTEM32) };
+    // SAFETY: the module handle is valid and the name ends in zero.
+    let function = unsafe { GetProcAddress(library.ok()?, s!("DXCoreCreateAdapterFactory")) }?;
+    // SAFETY: this is the signature documented in dxcore.h.
+    let create = unsafe { transmute::<unsafe extern "system" fn() -> isize, Create>(function) };
+    let mut factory = std::ptr::null_mut();
+    // SAFETY: both pointers are valid during the call.
+    unsafe { create(&IDXCoreAdapterFactory::IID, &raw mut factory) }
+        .ok()
+        .ok()?;
+    // SAFETY: on success the pointer is an owned interface of the requested type.
+    (!factory.is_null()).then(|| unsafe { IDXCoreAdapterFactory::from_raw(factory) })
+}
+
+fn dxcore_kind(factory: &IDXCoreAdapterFactory, luid: LUID) -> Option<GpuKind> {
+    // SAFETY: the factory is alive and the identifier is valid during the call.
+    let adapter: IDXCoreAdapter = unsafe { factory.GetAdapterByLuid(&raw const luid) }.ok()?;
+    let mut integrated = 0u8;
+    // SAFETY: the property is a C++ `bool`, of one byte, and DXCore checks the size.
+    unsafe { adapter.GetProperty(IsIntegrated, size_of::<u8>(), (&raw mut integrated).cast()) }
+        .ok()?;
+    Some(if integrated == 0 {
+        GpuKind::Discrete
+    } else {
+        GpuKind::Integrated
+    })
+}
+
+fn describe_adapter(
+    adapter: &IDXGIAdapter1,
+    dxcore: Option<&IDXCoreAdapterFactory>,
+) -> Option<GpuInfo> {
     // SAFETY: the adapter is a live interface obtained from the factory.
     let description = unsafe { adapter.GetDesc1() }.ok()?;
     if description.Flags & DXGI_ADAPTER_FLAG_SOFTWARE.0.cast_unsigned() != 0 {
@@ -160,20 +202,24 @@ fn describe_adapter(adapter: &IDXGIAdapter1) -> Option<GpuInfo> {
     let driver = unsafe { adapter.CheckInterfaceSupport(&IDXGIDevice::IID) }.ok();
 
     Some(GpuInfo {
-        adapter_id: format!(
-            "luid_0x{:08x}_0x{:08x}",
-            description.AdapterLuid.HighPart, description.AdapterLuid.LowPart
-        ),
+        adapter_id: adapter_id(description.AdapterLuid),
         name: String::from_utf16_lossy(&description.Description[..name_length]),
         vendor_id: description.VendorId,
         device_id: description.DeviceId,
-        kind: flags.map_or(GpuKind::Unknown, gpu_kind),
+        kind: flags
+            .and_then(gpu_kind)
+            .or_else(|| dxcore_kind(dxcore?, description.AdapterLuid))
+            .unwrap_or(GpuKind::Unknown),
         dedicated_memory_bytes: Reading::available(description.DedicatedVideoMemory as u64),
         driver: Reading::from_option(
             driver.map(|version| format_driver_version(version.cast_unsigned())),
             UnavailableReason::QueryFailed,
         ),
     })
+}
+
+pub(crate) fn adapter_id(luid: LUID) -> String {
+    format!("luid_0x{:08x}_0x{:08x}", luid.HighPart, luid.LowPart)
 }
 
 fn format_driver_version(version: u64) -> String {
@@ -223,14 +269,14 @@ const fn is_virtual_adapter(flags: u32) -> bool {
     flags & (SOFTWARE_DEVICE | INDIRECT_DISPLAY_DEVICE) != 0
 }
 
-/// Windows only labels adapters on hybrid machines; anything else stays unknown.
-const fn gpu_kind(flags: u32) -> GpuKind {
+/// These flags only exist on hybrid machines.
+const fn gpu_kind(flags: u32) -> Option<GpuKind> {
     if flags & HYBRID_DISCRETE != 0 {
-        GpuKind::Discrete
+        Some(GpuKind::Discrete)
     } else if flags & HYBRID_INTEGRATED != 0 {
-        GpuKind::Integrated
+        Some(GpuKind::Integrated)
     } else {
-        GpuKind::Unknown
+        None
     }
 }
 
@@ -244,6 +290,25 @@ mod tests {
         assert_eq!(product_name(21_999, false), "Windows 10");
         assert_eq!(product_name(22_000, false), "Windows 11");
         assert_eq!(product_name(26_100, true), "Windows Server");
+    }
+
+    #[test]
+    fn dxcore_agrees_with_the_hybrid_flags() {
+        // SAFETY: plain factory creation.
+        let factory = unsafe { CreateDXGIFactory1::<IDXGIFactory1>() }.expect("factory");
+        let Some(dxcore) = dxcore_factory() else {
+            return;
+        };
+        // SAFETY: the factory is alive; an index past the end returns an error.
+        for adapter in (0..).map_while(|index| unsafe { factory.EnumAdapters1(index) }.ok()) {
+            // SAFETY: the adapter is alive.
+            let luid = unsafe { adapter.GetDesc1() }
+                .expect("description")
+                .AdapterLuid;
+            if let Some(kind) = adapter_type_flags(luid).and_then(gpu_kind) {
+                assert_eq!(dxcore_kind(&dxcore, luid), Some(kind));
+            }
+        }
     }
 
     #[test]

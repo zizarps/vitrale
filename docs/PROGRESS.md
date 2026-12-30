@@ -37,6 +37,10 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
   (CVE-2026-55567) y no hace falta un proceso auxiliar con privilegios.
 - **Limpieza por elementos completos**: una carpeta de temporales se borra entera o no se
   toca, según su contenido más reciente.
+- **GPU integrada o dedicada**: las marcas de D3DKMT solo existen en equipos híbridos, así
+  que en el resto decide DXCore. Se carga al usarlo porque falta antes de Windows 10 2004.
+- **Velocidad de la RAM**: si el valor puede ser el reloj (la mitad de la velocidad), no se
+  muestra. Un aviso falso manda al usuario a tocar la BIOS sin motivo.
 - **"Contenido sugerido" de Windows descartado**: no hay documentación de Microsoft.
 - **Sesión de juego**: vigila el proceso en vez de lanzar el juego, para no aceptar rutas
   ni comandos.

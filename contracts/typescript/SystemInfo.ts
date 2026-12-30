@@ -2,8 +2,10 @@
 import type { CpuInfo } from "./CpuInfo";
 import type { GpuInfo } from "./GpuInfo";
 import type { MemoryInfo } from "./MemoryInfo";
+import type { MonitorInfo } from "./MonitorInfo";
 import type { OsInfo } from "./OsInfo";
 import type { PowerStatus } from "./PowerStatus";
+import type { Reading } from "./Reading";
 import type { VolumeInfo } from "./VolumeInfo";
 
 /**
@@ -26,6 +28,10 @@ memory: MemoryInfo,
  * Graphics adapters.
  */
 gpus: Array<GpuInfo>, 
+/**
+ * Monitors in use.
+ */
+monitors: Reading<Array<MonitorInfo>>, 
 /**
  * Mounted volumes.
  */
