@@ -43,7 +43,7 @@ A crate is added when it separates something. Optimizations, history and startup
 
 On Linux, GPU data comes from sysfs because `sysinfo` loads NVML on each refresh when there is an NVIDIA card.
 
-Threads of the desktop application never emit events themselves. Emitting may need the main thread, which waits for those threads when the application closes. A separate thread that nobody waits for delivers the events.
+Threads of the desktop application never emit events themselves. A separate thread that nobody waits for delivers them, so a slow interface does not delay the measurements. It also avoids a deadlock on closing if Tauri is ever built with its `tracing` feature, which makes emitting wait for the main thread.
 
 ## Graphical interface: Tauri 2
 

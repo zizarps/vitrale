@@ -59,9 +59,9 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
 
 /// Sends events to the interface from a thread that nobody waits for.
 ///
-/// Emitting needs the main thread, and the main thread waits for the workers
-/// when the application closes. A worker that emitted by itself would block
-/// both forever.
+/// With its `tracing` feature, Tauri waits for the main thread to emit, and the
+/// main thread waits for the workers when the application closes. A worker
+/// that emitted by itself could then block both.
 fn forward<T: Serialize + Clone + Send + 'static>(
     handle: AppHandle,
     event: &'static str,
