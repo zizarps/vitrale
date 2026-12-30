@@ -2,7 +2,7 @@
 
 An open source system optimizer for Windows and Linux, written in Rust. It shows what it measures, explains what it changes, and can undo it.
 
-[Versión en español](README.es.md) - [Português](README.pt-BR.md)
+[Versión en español](README.es.md) - [Português](README.pt-BR.md) - [简体中文](README.zh-CN.md)
 
 > **Early development.** The command line and the desktop application work on Windows 11. The installers and Linux are untested on real machines. See the [roadmap](ROADMAP.md).
 
