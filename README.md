@@ -82,4 +82,9 @@ Disable antivirus, firewall or security updates. "Free" RAM. Clean the registry.
 
 ## License
 
-[MIT](LICENSE)
+The source code is licensed under [MIT](LICENSE).
+
+Third-party assets keep their own licenses and are not covered by MIT:
+
+- Icons: [Solar Icon Set](https://github.com/480-Design/Solar-Icon-Set) by 480 Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Fonts: Inter and Sora, [SIL Open Font License 1.1](https://openfontlicense.org)
