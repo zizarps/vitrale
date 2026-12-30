@@ -20,7 +20,9 @@ Open a new terminal afterwards. WinLibs provides `dlltool` and the assembler it 
 | Task | Command |
 | --- | --- |
 | Run | `cargo run -- status` |
-| Run the desktop application | `cargo run --package optimizer-desktop` |
+| Build the interface (needs [Node.js](https://nodejs.org) 24) | `npm ci --ignore-scripts && npm run build` in `apps/desktop` |
+| Run the desktop application, after building the interface | `cargo run --package optimizer-desktop` |
+| Work on the interface | `npm run dev` in `apps/desktop`, and `cargo run --package optimizer-desktop --no-default-features` in another terminal. Reload with F5 |
 | Test | `cargo test --workspace` |
 | Lint | `cargo clippy --workspace --all-targets --all-features -- -D warnings` |
 | Regenerate TypeScript | `cargo contracts` |

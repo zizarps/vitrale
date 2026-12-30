@@ -60,13 +60,37 @@ function show(reading: Reading<number>, t: (key: string) => string) {
 
 ## Application
 
-`apps/desktop` is a Tauri 2 application. Its `ui` folder holds an unstyled page that only checks the bridge: replace it. If you use a bundler, change `build.frontendDist` in `tauri.conf.json`. The icon is a grey square to be replaced too.
+`apps/desktop` is a Tauri 2 application. Its interface is in `ui`, and `npm run build` writes it to `dist`. See the [development guide](DEVELOPMENT.md).
 
-```sh
-cargo run --package optimizer-desktop
-```
+| File | Content |
+| --- | --- |
+| `src/api.ts` | Typed commands and events |
+| `src/text.ts` | Translations and formats |
+| `src/dom.ts` | Elements, cards, buttons and errors |
+| `src/surface.ts` | Which elements are glass, and when to draw it |
+| `src/glass.ts`, `src/shaders.ts` | The shader |
+| `src/pages/` | One file per section |
 
 The content security policy blocks inline scripts and remote files. Include fonts and images in the application.
+
+## Design
+
+- Titles: Sora SemiBold 24. Texts: Inter 14. Secondary texts: white at 65 %.
+- Icons: Solar, Linear when inactive and Bold when active. List new ones in `build.mjs`.
+- Space between elements: 24 px. Title bar: 40 px. Side bar: 72 px.
+- Mark an element as glass with `data-glass`: `bar`, `card` or `panel`.
+
+| Glass | Radius | Depth | Frost | Shadow |
+| --- | --- | --- | --- | --- |
+| `bar` | 36 | 70 | 4 | no |
+| `card` | 40, smoothing 60 % | 40 | 10 | Y 8, blur 32, black 20 % |
+| `panel` | like `card` | 40 | 10 | like `card` |
+
+All have a white fill of 8 %, refraction 100, dispersion 15 and a border of 1 px. Figma does not publish its formula, so the shader matches it by eye.
+
+`panel` is not in Figma. It halves the light of the background, because texts at 65 % could not be read over its bright bands.
+
+`Glass.setImage` replaces the drawn background with an image.
 
 ## Commands
 

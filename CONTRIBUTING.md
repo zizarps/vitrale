@@ -28,4 +28,6 @@ Each language is one file in `locales/`. Keep the keys and the `{placeholders}`;
 
 ## Interface
 
-The visual design belongs to its own contributor. Discuss changes to it with them first.
+The visual design comes from a Figma file. Its values are in [the integration guide](docs/FRONTEND_INTEGRATION.md#design). Discuss changes to them first.
+
+Only add fonts, icons and images whose license allows it, and list them in `scripts/third-party-licenses.mjs`.

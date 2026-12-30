@@ -4,7 +4,7 @@ Optimizador de sistemas open source para Windows y Linux, escrito en Rust. Muest
 
 [English version](README.md)
 
-> **Desarrollo inicial.** La línea de comandos funciona en Windows 11. Linux no se ha probado en equipos reales y la interfaz gráfica está pendiente. Consulta la [hoja de ruta](ROADMAP.md).
+> **Desarrollo inicial.** La línea de comandos y la aplicación de escritorio funcionan en Windows 11. Los instaladores y Linux no se han probado en equipos reales. Consulta la [hoja de ruta](ROADMAP.md).
 
 "Optimizer" es un nombre provisional.
 

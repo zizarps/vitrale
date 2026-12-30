@@ -72,6 +72,21 @@ impl Default for MonitoringConfig {
     }
 }
 
+/// Appearance of the graphical interface.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+#[serde(default, deny_unknown_fields)]
+pub struct InterfaceConfig {
+    /// Draw glass. Otherwise, surfaces have solid colors.
+    pub transparency: bool,
+}
+
+impl Default for InterfaceConfig {
+    fn default() -> Self {
+        Self { transparency: true }
+    }
+}
+
 /// Logging settings.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
@@ -90,6 +105,8 @@ pub struct Config {
     pub schema_version: i64,
     /// Interface language.
     pub language: Language,
+    /// Appearance.
+    pub interface: InterfaceConfig,
     /// Sampling.
     pub monitoring: MonitoringConfig,
     /// Logging.
@@ -101,6 +118,7 @@ impl Default for Config {
         Self {
             schema_version: SCHEMA_VERSION,
             language: Language::default(),
+            interface: InterfaceConfig::default(),
             monitoring: MonitoringConfig::default(),
             logging: LoggingConfig::default(),
         }
@@ -117,7 +135,7 @@ pub struct Setting {
 }
 
 /// Every setting that can be changed by name.
-pub const SETTINGS: [Setting; 5] = [
+pub const SETTINGS: [Setting; 6] = [
     Setting {
         name: "language",
         accepts: "auto | en | es | pt-BR",
@@ -137,6 +155,10 @@ pub const SETTINGS: [Setting; 5] = [
     Setting {
         name: "logging.file",
         accepts: "off | warn | info | debug",
+    },
+    Setting {
+        name: "interface.transparency",
+        accepts: "true | false",
     },
 ];
 
@@ -201,6 +223,9 @@ impl Config {
             }
             "monitoring.nvidia_sensors" => {
                 updated.monitoring.nvidia_sensors = parse(setting, value)?;
+            }
+            "interface.transparency" => {
+                updated.interface.transparency = parse(setting, value)?;
             }
             "logging.file" => updated.logging.file = parse_name(setting, value)?,
             _ => return Err(CoreError::UnknownSetting(name.to_owned())),
@@ -286,6 +311,9 @@ mod tests {
             .set("monitoring.nvidia_sensors", "true")
             .expect("sensors");
         config.set("logging.file", "debug").expect("logging");
+        config
+            .set("interface.transparency", "false")
+            .expect("transparency");
         config.save(&path).expect("save");
         assert_eq!(Config::load(&path).expect("load"), config);
     }

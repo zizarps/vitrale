@@ -13,7 +13,7 @@ Actualizado: 2026-12-29. Leer esto primero al retomar el proyecto.
 | 4. Limpieza y mantenimiento | Hecha: temporales, volcados, cachés, inicio y lista de aplicaciones |
 | 5. Optimizaciones y perfiles | Hecha: 8 en Windows y 4 en Linux |
 | 6. Juegos y diagnóstico | Hecha |
-| 7. Interfaz gráfica | Comandos listos en `apps/desktop`. Falta el diseño del colaborador |
+| 7. Interfaz gráfica | Las siete secciones funcionan en Windows 11 con el diseño de Figma. Faltan logo e icono definitivos |
 | 8. Distribución | Paquete portable probado. Instaladores y publicación escritos, sin publicar nada |
 
 Todo cambio muestra antes una vista previa, guarda los valores anteriores y se puede
@@ -49,7 +49,9 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 - Compila con Rust 1.95, el mínimo declarado.
 - Tamaños de limpieza contrastados con los reales.
 - La aplicación de escritorio muestra datos reales y termina al cerrar la ventana.
-- Memoria con WebView2 y una página vacía: 88 MiB. El objetivo de 100 MB queda muy justo.
+- Interfaz recorrida en la aplicación real: estados de los botones, foco, idiomas, modo sin transparencia y ventana mínima.
+- El vidrio no se redibuja mientras solo cambian los datos.
+- Memoria con la interfaz: 116 MiB. No cumple el objetivo de 100 MB.
 - Lecturas contrastadas con WMI y `nvidia-smi`.
 - Consumo propio: [BENCHMARKS.md](BENCHMARKS.md).
 
@@ -66,7 +68,7 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 2. Probar en Windows 10 y en un Linux con hardware real.
 3. Confirmar el nombre, el titular del copyright y el identificador
    `io.github.zizarps.optimizer` de `apps/desktop/tauri.conf.json`.
-4. Localizar el repositorio o la rama del colaborador de diseño. Su trabajo reemplaza
-   `apps/desktop/ui` y los iconos provisionales.
+4. Diseño: logo, icono de la aplicación y, si se quiere usar, la imagen de fondo de Figma con
+   su licencia. Ahora el fondo es un dibujo propio del shader.
 5. Activar "Private vulnerability reporting" en GitHub; `SECURITY.md` depende de ello.
 6. Firmar los instaladores de Windows, si hay certificado.

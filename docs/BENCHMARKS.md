@@ -18,26 +18,25 @@ Machine: Core i7-13620H (16 threads), 32 GB, NVMe SSD, Windows 11 build 26300, a
 
 ## Desktop application: `scripts/measure-desktop.ps1`
 
-With the unstyled page that checks the bridge, one sample per second, and every WebView2 process included.
+Every WebView2 process included, one sample per second. Memory is the private working set, like Task Manager.
 
-| Measurement | Result |
-| --- | --- |
-| Program size | 6.7 MiB |
-| Window visible | 124 to 477 ms (5 starts) |
-| Memory, window visible | 88 MiB in 7 processes, 11 MiB of them ours |
-| Memory, minimized | 90 MiB |
-| Processor, window visible | 0.25 % |
-| Processor, minimized | 0.18 % |
+| | Empty page | Interface with glass | Without transparency |
+| --- | --- | --- | --- |
+| Memory | 88 MiB | 116 MiB | 104 MiB |
+| Processor, overview open | 0.25 % | 0.52 % | not measured |
+| Processor, other sections | | 0.00 % | 0.12 % |
 
-Memory is the private working set, like Task Manager. The time is until the window is visible, not until its content is.
+The columns with the interface were measured while a game was running, with one launch each, so the use of processor is only indicative. The one without transparency comes from a development build, where glass used 112 MiB.
+
+The graphics process takes 45 MiB with glass and 35 MiB without it.
+
+Window visible: 124 to 477 ms with the empty page (5 starts). Not measured with the interface.
 
 ## Goals
 
 | Goal | State |
 | --- | --- |
-| Under 1 % of processor when idle | Met |
-| Under 100 MB of memory, all processes | Met with an empty page (92 MB). **The final interface has about 8 MB left**, so it will probably exceed it |
+| Under 1 % of processor when idle | Met, also with the interface |
+| Under 100 MB of memory, all processes | **Not met**: 122 MB with glass, 109 MB without transparency. WebView2 alone takes most of it |
 | Start in under 2 s | Met with an empty page |
-| 60 FPS interface | Not measurable yet |
-
-Blur effects, large images and a component library all add memory. Measure while the interface grows.
+| 60 FPS interface | Not measured |

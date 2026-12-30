@@ -1,4 +1,5 @@
-// Writes the license texts of every crate linked into one of our programs.
+// Writes the license texts of what one of our programs contains: its crates and,
+// for the desktop application, its fonts and icons.
 // Usage: node scripts/third-party-licenses.mjs <package> <output file>
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -47,6 +48,24 @@ for (const item of list) {
       `Authors: ${item.authors.join(", ") || "not stated"}`,
       `Source: ${item.repository ?? `https://crates.io/crates/${item.name}`}`,
       ...texts.map((text) => `\n${text}`),
+    ].join("\n"),
+  );
+}
+if (name === "optimizer-desktop") {
+  const modules = join(import.meta.dirname, "../apps/desktop/node_modules");
+  const read = (path) => readFileSync(join(modules, path), "utf8");
+  for (const font of ["inter", "sora"]) {
+    const { version } = JSON.parse(read(`@fontsource/${font}/package.json`));
+    sections.push(`Font ${font} ${version}\n\n${read(`@fontsource/${font}/LICENSE`).trim()}`);
+  }
+  const { name: icons, author, license } = JSON.parse(read("@iconify-json/solar/info.json"));
+  sections.push(
+    [
+      `${icons} icons`,
+      `License: ${license.title}, ${license.url}`,
+      `Authors: ${author.name}`,
+      `Source: ${author.url}`,
+      "Used without changes to the drawings.",
     ].join("\n"),
   );
 }

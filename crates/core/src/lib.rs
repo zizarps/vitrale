@@ -16,7 +16,8 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 pub use config::{
-    Config, FileLogLevel, Language, LoggingConfig, MonitoringConfig, SETTINGS, Setting,
+    Config, FileLogLevel, InterfaceConfig, Language, LoggingConfig, MonitoringConfig, SETTINGS,
+    Setting,
 };
 pub use error::CoreError;
 pub use games::GameEvent;

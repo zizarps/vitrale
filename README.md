@@ -4,7 +4,7 @@ An open source system optimizer for Windows and Linux, written in Rust. It shows
 
 [Versión en español](README.es.md)
 
-> **Early development.** The command line works on Windows 11. Linux is untested on real machines, and the graphical interface is pending. See the [roadmap](ROADMAP.md).
+> **Early development.** The command line and the desktop application work on Windows 11. The installers and Linux are untested on real machines. See the [roadmap](ROADMAP.md).
 
 "Optimizer" is a working name.
 

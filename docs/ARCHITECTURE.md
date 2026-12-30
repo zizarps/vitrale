@@ -55,7 +55,15 @@ Threads of the desktop application never emit events themselves. A separate thre
 
 Tauri 2 is the choice, with two warnings:
 
-- WebView2 needs about 77 MiB for an [empty page](BENCHMARKS.md), which leaves very little of the goal of 100 MB.
-- Native window blur [is not available on Linux](https://docs.rs/window-vibrancy/). The design needs an opaque alternative there.
+- WebView2 needs about 77 MiB for an empty page. With the interface, the application [exceeds the goal](BENCHMARKS.md) of 100 MB.
+- Native window blur [is not available on Linux](https://docs.rs/window-vibrancy/). The glass bends a background of its own instead of the desktop.
 
-React or Svelte is a decision for the interface contributor: the contract is plain TypeScript. Svelte adds less runtime code.
+The interface is plain TypeScript without a framework: seven pages of lists do not need one.
+
+### Glass
+
+A WebGL 2 shader in `ui/src` draws the background and the glass on one canvas under the page. Texts and controls are ordinary HTML, so screen readers and the keyboard work.
+
+The background does not move, so its blurred copies are made once per window size. Glass is drawn again only when an element changes its size, the page scrolls or the section changes. New measurements draw nothing.
+
+[rust-glass](https://github.com/MasterKPG/rust-glass) (MIT or Apache-2.0) was considered. It cannot draw inside a web view: it replaces the window, the layout and every control, so Tauri and the interface in TypeScript would go. It is at version 0.5 and announces breaking changes. Its demo used 227 MiB on the same computer, so it would not solve the use of memory either. No code was taken from it.
