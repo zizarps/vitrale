@@ -13,7 +13,7 @@
   "plugins": {
     "updater": {
       "endpoints": ["https://github.com/zizarps/vitrale/releases/latest/download/latest.json"],
-      "pubkey": "",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEZCQzQ0Njk4RTY3QzRBMEYKUldRUFNuem1tRWJFKzRsR2xtYXVPa01NNXFtVVBzV3ZwZlJYVVNaUlREM3RuTWVHbnFsQ3VGRjAK",
       "requireSignedVersion": true,
       "windows": { "installMode": "quiet" }
     }
