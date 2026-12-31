@@ -4,7 +4,17 @@
 
 [English](README.md) · [Español](README.es.md) · [Português](README.pt-BR.md)
 
-> **早期开发阶段。** 命令行工具和桌面应用可在 Windows 11 上运行。安装程序和 Linux 版本尚未在实体机器上测试。请查看[路线图](ROADMAP.md)。
+> **早期开发阶段。** 命令行工具和桌面应用可在 Windows 11 上运行。Linux 版本尚未在实体机器上测试。请查看[路线图](ROADMAP.md)。
+
+## 安装
+
+- **Windows 10 或 11**：下载 [Vitrale-setup.exe](https://github.com/zizarps/vitrale/releases/latest/download/Vitrale-setup.exe) 并打开。不需要管理员权限。
+- **Linux**：从[最新版本](https://github.com/zizarps/vitrale/releases/latest)页面下载 `.AppImage`、`.deb` 或 `.rpm`。
+- **仅命令行**：同一页面中的 `portable` 文件无需安装。
+
+程序目前没有 Windows 证书，因此系统可能会显示警告。请选择**更多信息**，然后选择**仍要运行**。
+
+Windows 安装程序和 AppImage 会自动更新，可以在设置中关闭。
 
 ## 目前可用的功能
 

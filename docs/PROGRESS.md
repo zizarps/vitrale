@@ -71,7 +71,7 @@ Arquitectura: [ARCHITECTURE.md](ARCHITECTURE.md). Contrato para la interfaz: [FR
 - Aplicar optimizaciones sobre los ajustes reales. Las pruebas usan memoria, una clave
   temporal del registro y directorios temporales.
 - Linux en un equipo real, y Windows 10.
-- El flujo de publicación, nunca ejecutado en GitHub, y la actualización desde GitHub.
+- La actualización descargada desde GitHub: hace falta una segunda versión publicada.
 - La actualización del AppImage en Linux.
 - Una vez, con dos ventanas, la actualización quedó para la siguiente apertura. No se repitió
   en siete intentos.

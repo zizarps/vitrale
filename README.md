@@ -4,7 +4,17 @@ An open source system optimizer for Windows and Linux, written in Rust. It shows
 
 [Español](README.es.md) · [Português](README.pt-BR.md) · [简体中文](README.zh-CN.md)
 
-> **Early development.** The command line and the desktop application work on Windows 11. The installers and Linux are untested on real machines. See the [roadmap](ROADMAP.md).
+> **Early development.** The command line and the desktop application work on Windows 11. Linux is untested on real machines. See the [roadmap](ROADMAP.md).
+
+## Install
+
+- **Windows 10 or 11**: download [Vitrale-setup.exe](https://github.com/zizarps/vitrale/releases/latest/download/Vitrale-setup.exe) and open it. It does not need administrator rights.
+- **Linux**: download the `.AppImage`, `.deb` or `.rpm` from the [latest release](https://github.com/zizarps/vitrale/releases/latest).
+- **Command line only**: the `portable` files of the same page need no installation.
+
+The program has no Windows certificate yet, so Windows may show a warning. Choose **More info** and then **Run anyway**.
+
+The Windows installer and the AppImage update themselves. You can turn that off in the settings.
 
 ## What works today
 

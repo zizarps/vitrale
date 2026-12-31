@@ -79,4 +79,6 @@ jobs:
           gh run download "$GITHUB_RUN_ID" --dir packages
           node scripts/update-manifest.mjs "${GITHUB_REF_NAME#v}" packages packages/latest.json
           rm packages/*/*.sig
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes packages/*/* packages/latest.json
+          # The same name in every version, for the download link of the README.
+          cp packages/*/Vitrale_*-setup.exe packages/Vitrale-setup.exe
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" --notes-file .github/release-notes.md --generate-notes packages/*/* packages/Vitrale-setup.exe packages/latest.json
