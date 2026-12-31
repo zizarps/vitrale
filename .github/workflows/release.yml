@@ -47,6 +47,8 @@ jobs:
       - name: Collect the installers and their checksums
         shell: bash
         run: |
+          # Every package contains its own, and both systems would give the same name.
+          rm dist/THIRD-PARTY-LICENSES.txt
           find target/release/bundle -type f \( -name '*-setup.exe' -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*-setup.exe.sig' -o -name '*.AppImage.sig' \) -exec cp {} dist/ \;
           cd dist
           for file in *; do
